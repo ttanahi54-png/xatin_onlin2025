@@ -460,7 +460,7 @@
 
     .preview-list {
       display: none;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       background: var(--surface-soft);
       padding: 10px;
@@ -472,14 +472,38 @@
       display: flex;
     }
 
-    .preview-list img {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
+    .preview-thumb {
+      position: relative;
+      width: 78px;
+      height: 78px;
       border-radius: 10px;
       background: #fff;
       padding: 3px;
       border: 1px solid var(--line);
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .remove-thumb-btn {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .list-head {
@@ -864,7 +888,7 @@
         <div class="promo-actions">
           <a
             class="promo-wa-btn"
-            href="https://wa.me/9647518171670?text=%D8%B3%D9%84%D8%A7%DA%A4%D8%8C%20%D8%A6%DB%95%D8%B2%20%D8%AF%D8%AE%D9%88%D8%A7%D8%B2%D9%85%20%DA%A9%DB%95%D9%84%D9%88%D9%BE%DB%95%D9%84%DB%95%DA%A9%DB%8C%20%D8%AF%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8E%20%D9%85%DB%95%20%D8%AF%D8%A7%20%D8%A8%DB%95%D9%84%D8%A7%DA%A4%20%D8%A8%DA%A9%DB%95%D9%85%20(3%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%B1)."
+            href="https://wa.me/9647518171670?text=%D8%B3%D9%84%D8%A7%DA%A4%D8%8C%20%D8%A6%DB%95%D8%B2%20%D8%AF%D8%AE%D9%88%D8%A7%D8%B2%D9%85%20%DA%A9%DB%95%D9%84%D9%88%D9%BE%DB%95%D9%84%DB%95%DA%A9%DB%8C%20%D8%AF%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8E%20%D9%85%DB%95%20%D8%AF%D8%A7%20%D8%A8%DB%95%D9%84%D8%A7%D9%82%20%D8%A8%DA%A9%DB%95%D9%85%20(3%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%B1)."
             target="_blank"
             rel="noopener"
           >
@@ -885,7 +909,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">دشێی ژ وێنەیەکێ پتر هەلبژێری، ڤیدیۆیێ زێدە بکەی، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">دشێی ژ وێنەیەکێ پتر هەلبژێری، هەر وێنەکا نەڤێت ب (✕) لابەری، ڤیدیۆیێ زێدە بکەی، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="admin-views-pill">
@@ -1159,6 +1183,41 @@
         .replace(/'/g, "&#039;");
     }
 
+    function renderPhotoPreviews() {
+      previewList.innerHTML = "";
+      if (!selectedPhotoList.length) {
+        previewList.classList.remove("show");
+        previewStatus.textContent = "";
+        return;
+      }
+
+      previewList.classList.add("show");
+      previewStatus.textContent = `${selectedPhotoList.length} وێنە هاتنە هەلبژارتن (بۆ لابردنا هەر وێنەیەکێ کلیک ل ✕ بکە)`;
+
+      selectedPhotoList.forEach((src, idx) => {
+        const box = document.createElement("div");
+        box.className = "preview-thumb";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `وێنە ${idx + 1}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-thumb-btn";
+        delBtn.textContent = "✕";
+        delBtn.title = "لابرنا ڤێ وێنەیێ";
+        delBtn.addEventListener("click", () => {
+          selectedPhotoList.splice(idx, 1);
+          renderPhotoPreviews();
+        });
+
+        box.appendChild(img);
+        box.appendChild(delBtn);
+        previewList.appendChild(box);
+      });
+    }
+
     function getProductImages(p) {
       if (Array.isArray(p.images) && p.images.length) return p.images;
       if (p.image) return [p.image];
@@ -1312,27 +1371,19 @@
 
     fileInp.addEventListener("change", async (e) => {
       const files = [...(e.target.files || [])].slice(0, 8);
-      selectedPhotoList = [];
-      previewList.innerHTML = "";
-      if (!files.length) {
-        previewList.classList.remove("show");
-        previewStatus.textContent = "";
-        return;
-      }
+      if (!files.length) return;
       previewStatus.textContent = `${files.length} وێنە دهێنە ئامادەکرن...`;
       previewList.classList.add("show");
       for (const f of files) {
         try {
           const compressed = await compressImageFile(f);
           selectedPhotoList.push(compressed);
-          const thumb = document.createElement("img");
-          thumb.src = compressed;
-          previewList.appendChild(thumb);
         } catch (err) {
           console.error(err);
         }
       }
-      previewStatus.textContent = `${selectedPhotoList.length} وێنە ب سەرکەفتی ئامادە بوون`;
+      fileInp.value = "";
+      renderPhotoPreviews();
     });
 
     videoFileInp.addEventListener("change", async (e) => {
@@ -1649,9 +1700,7 @@
         document.getElementById("waInp").value = "07518171670";
         selectedPhotoList = [];
         selectedVideoData = "";
-        previewList.classList.remove("show");
-        previewList.innerHTML = "";
-        previewStatus.textContent = "";
+        renderPhotoPreviews();
         notify("کەلوپەل هاتە خارێ و ئاگەهداری بۆ هەمیان چوو");
       } catch (err) {
         console.error(err);
