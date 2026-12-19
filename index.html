@@ -490,6 +490,32 @@
       display: block;
     }
 
+    .video-preview-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .video-preview-item video {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0f172a;
+      display: block;
+    }
+
+    .video-preview-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
     .remove-thumb-btn {
       position: absolute;
       top: -6px;
@@ -753,9 +779,9 @@
 
     .video-box {
       margin-bottom: 14px;
-      background: #0f172a;
-      border-radius: 14px;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .video-box video,
@@ -764,6 +790,8 @@
       height: 240px;
       display: block;
       border: none;
+      border-radius: 14px;
+      background: #0f172a;
     }
 
     .comments {
@@ -909,7 +937,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">دشێی ژ وێنەیەکێ پتر هەلبژێری، هەر وێنەکا نەڤێت ب (✕) لابەری، ڤیدیۆیێ زێدە بکەی، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">دشێی چەند وێنە و ڤیدیۆیان هەلبژێری، هەر وێنە یان ڤیدیۆیەکا نەڤێت ب (✕) لابەری، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="admin-views-pill">
@@ -956,9 +984,11 @@
         </div>
 
         <div class="field span-2">
-          <label for="videoFileInp">هەلبژارتنا ڤیدیۆیێ ژ مۆبایلێ (ڤیدیۆیا کورت و سووک)</label>
-          <input type="file" id="videoFileInp" accept="video/*" />
-          <label for="videoUrlInp" style="margin-top: 4px;">یان لینکا ڤیدیۆیێ (YouTube / ڤیدیۆ)</label>
+          <label for="videoFileInp">هەلبژارتنا ڤیدیۆیان ژ مۆبایلێ (دشێی پتر ژ ڤیدیۆیەکێ هەلبژێری)</label>
+          <input type="file" id="videoFileInp" accept="video/*" multiple />
+          <div id="videoPreviewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
+          <div class="preview-list" id="videoPreviewList"></div>
+          <label for="videoUrlInp" style="margin-top: 6px;">یان لینکا ڤیدیۆیێ (YouTube / ڤیدیۆ)</label>
           <input type="text" id="videoUrlInp" placeholder="https://..." />
         </div>
 
@@ -1117,7 +1147,7 @@
     let currentImgIndex = 0;
     let unsubComments = null;
     let selectedPhotoList = [];
-    let selectedVideoData = "";
+    let selectedVideoList = [];
     let deferredInstallPrompt = null;
     let seenNotifIds = new Set(JSON.parse(localStorage.getItem("bazare_me_seen_notifs") || "[]"));
     let firstNotifSnapshot = true;
@@ -1140,6 +1170,8 @@
     const videoUrlInp = document.getElementById("videoUrlInp");
     const previewList = document.getElementById("previewList");
     const previewStatus = document.getElementById("previewStatus");
+    const videoPreviewList = document.getElementById("videoPreviewList");
+    const videoPreviewStatus = document.getElementById("videoPreviewStatus");
     const saveProductBtn = document.getElementById("saveProductBtn");
     const detailOverlay = document.getElementById("detailOverlay");
     const closeDetail = document.getElementById("closeDetail");
@@ -1218,10 +1250,58 @@
       });
     }
 
+    function renderVideoPreviews() {
+      videoPreviewList.innerHTML = "";
+      if (!selectedVideoList.length) {
+        videoPreviewList.classList.remove("show");
+        videoPreviewStatus.textContent = "";
+        return;
+      }
+
+      videoPreviewList.classList.add("show");
+      videoPreviewStatus.textContent = `${selectedVideoList.length} ڤیدیۆ هاتنە هەلبژارتن (بۆ لابردنا هەر ڤیدیۆیەکێ کلیک ل ✕ بکە)`;
+
+      selectedVideoList.forEach((vidSrc, idx) => {
+        const box = document.createElement("div");
+        box.className = "video-preview-item";
+
+        const vid = document.createElement("video");
+        vid.src = vidSrc;
+        vid.muted = true;
+        vid.playsInline = true;
+
+        const lbl = document.createElement("span");
+        lbl.className = "video-preview-label";
+        lbl.textContent = `ڤیدیۆ ${idx + 1}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-thumb-btn";
+        delBtn.textContent = "✕";
+        delBtn.title = "لابرنا ڤێ ڤیدیۆیێ";
+        delBtn.addEventListener("click", () => {
+          selectedVideoList.splice(idx, 1);
+          renderVideoPreviews();
+        });
+
+        box.appendChild(vid);
+        box.appendChild(lbl);
+        box.appendChild(delBtn);
+        videoPreviewList.appendChild(box);
+      });
+    }
+
     function getProductImages(p) {
       if (Array.isArray(p.images) && p.images.length) return p.images;
       if (p.image) return [p.image];
       return [];
+    }
+
+    function getProductVideos(p) {
+      const list = [];
+      if (Array.isArray(p.videos)) list.push(...p.videos.filter(Boolean));
+      if (p.video && !list.includes(p.video)) list.push(p.video);
+      return list;
     }
 
     function updateGalleryView() {
@@ -1237,19 +1317,29 @@
       nextImgBtn.style.visibility = showNav ? "visible" : "hidden";
     }
 
-    function renderVideoBox(rawVideo) {
+    function renderVideoBox(videoList) {
       videoWrap.innerHTML = "";
-      if (!rawVideo) {
+      if (!Array.isArray(videoList) || !videoList.length) {
         videoWrap.style.display = "none";
         return;
       }
-      videoWrap.style.display = "block";
-      const ytMatch = rawVideo.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      if (ytMatch) {
-        videoWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
-        return;
-      }
-      videoWrap.innerHTML = `<video src="${esc(rawVideo)}" controls playsinline preload="metadata"></video>`;
+      videoWrap.style.display = "flex";
+      videoList.forEach((rawVideo) => {
+        const ytMatch = rawVideo.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch) {
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+          iframe.allowFullscreen = true;
+          videoWrap.appendChild(iframe);
+        } else {
+          const vid = document.createElement("video");
+          vid.src = rawVideo;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          videoWrap.appendChild(vid);
+        }
+      });
     }
 
     function playChime() {
@@ -1387,19 +1477,20 @@
     });
 
     videoFileInp.addEventListener("change", async (e) => {
-      const vf = e.target.files?.[0];
-      if (!vf) {
-        selectedVideoData = "";
-        return;
+      const files = [...(e.target.files || [])].slice(0, 5);
+      if (!files.length) return;
+      videoPreviewStatus.textContent = `${files.length} ڤیدیۆ دهێنە ئامادەکرن...`;
+      videoPreviewList.classList.add("show");
+      for (const vf of files) {
+        try {
+          const vidData = await readVideoFile(vf);
+          selectedVideoList.push(vidData);
+        } catch (err) {
+          notify(err.message || "کێشە د هەلبژارتنا ڤیدیۆیێ دا چێبوو");
+        }
       }
-      try {
-        selectedVideoData = await readVideoFile(vf);
-        notify("ڤیدیۆ ب سەرکەفتی هاتە هەلبژارتن");
-      } catch (err) {
-        selectedVideoData = "";
-        videoFileInp.value = "";
-        notify(err.message || "کێشە د هەلبژارتنا ڤیدیۆیێ دا چێبوو");
-      }
+      videoFileInp.value = "";
+      renderVideoPreviews();
     });
 
     function drawCats() {
@@ -1457,7 +1548,7 @@
       list.forEach((p) => {
         const isSold = Boolean(p.sold);
         const imgs = getProductImages(p);
-        const hasVideo = Boolean(p.video);
+        const vids = getProductVideos(p);
         const card = document.createElement("article");
         card.className = `item-card ${isSold ? "sold-card" : ""}`;
 
@@ -1467,7 +1558,7 @@
 
         const metaParts = [];
         if (imgs.length > 0) metaParts.push(`${imgs.length} وێنە`);
-        if (hasVideo) metaParts.push("ڤیدیۆ");
+        if (vids.length > 0) metaParts.push(vids.length > 1 ? `${vids.length} ڤیدیۆ` : "ڤیدیۆ");
 
         card.innerHTML = `
           <div class="item-media" data-open="${p.id}">
@@ -1548,7 +1639,7 @@
       currentDetailImages = getProductImages(p);
       currentImgIndex = 0;
       updateGalleryView();
-      renderVideoBox(p.video || "");
+      renderVideoBox(getProductVideos(p));
 
       if (unsubComments) unsubComments();
       const cRef = collection(db, "products", id, "comments");
@@ -1667,7 +1758,10 @@
       const whatsapp = document.getElementById("waInp").value.trim() || "07518171670";
       const images = [...selectedPhotoList];
       const image = images[0] || "";
-      const video = selectedVideoData || videoUrlInp.value.trim();
+      const videos = [...selectedVideoList];
+      const extraUrl = videoUrlInp.value.trim();
+      if (extraUrl && !videos.includes(extraUrl)) videos.push(extraUrl);
+      const video = videos[0] || "";
       const description = document.getElementById("descInp").value.trim();
 
       if (!title || !price) return;
@@ -1684,6 +1778,7 @@
           image,
           images,
           video,
+          videos,
           description,
           sold: false,
           createdAt: serverTimestamp()
@@ -1699,8 +1794,9 @@
         productForm.reset();
         document.getElementById("waInp").value = "07518171670";
         selectedPhotoList = [];
-        selectedVideoData = "";
+        selectedVideoList = [];
         renderPhotoPreviews();
+        renderVideoPreviews();
         notify("کەلوپەل هاتە خارێ و ئاگەهداری بۆ هەمیان چوو");
       } catch (err) {
         console.error(err);
