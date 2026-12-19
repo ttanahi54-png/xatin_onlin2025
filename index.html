@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="بازارێ مە" />
+  <link rel="manifest" href="./manifest.json" />
   <title>بازارێ مە | کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,8 +225,14 @@
       color: #ffffff;
     }
 
+    .promo-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .promo-wa-btn {
-      align-self: flex-start;
       background: var(--whatsapp);
       color: #fff;
       padding: 9px 16px;
@@ -237,6 +248,22 @@
 
     .promo-wa-btn:hover {
       filter: brightness(0.95);
+    }
+
+    .install-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .install-btn.show {
+      display: inline-flex;
     }
 
     .filter-card {
@@ -642,14 +669,17 @@
         <div class="promo-text">
           هەر تشتێ تە دڤێت بۆ تە بفروشین و د بەرنامێ مە دا بهێتە خار ب ڕێیا واتس ئاپي بومه فرێکە سەر ژمارەیا (07518171670) و بهایێ بەلاف کرنا هەر کەلا پەلەکی دهێتە بەلاف کرن 3 هزار دینارە
         </div>
-        <a
-          class="promo-wa-btn"
-          href="https://wa.me/9647518171670?text=%D8%B3%D9%84%D8%A7%DA%A4%D8%8C%20%D8%A6%DB%95%D8%B2%20%D8%AF%D8%AE%D9%88%D8%A7%D8%B2%D9%85%20%DA%A9%DB%95%D9%84%D9%88%D9%BE%DB%95%D9%84%DB%95%DA%A9%DB%8C%20%D8%AF%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8E%20%D9%85%DB%95%20%D8%AF%D8%A7%20%D8%A8%DB%95%D9%84%D8%A7%DA%A4%20%D8%A8%DA%A9%DB%95%D9%85%20(3%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%B1)."
-          target="_blank"
-          rel="noopener"
-        >
-          فرێکرنا کەلوپەلی ب واتسئەپی
-        </a>
+        <div class="promo-actions">
+          <a
+            class="promo-wa-btn"
+            href="https://wa.me/9647518171670?text=%D8%B3%D9%84%D8%A7%DA%A4%D8%8C%20%D8%A6%DB%95%D8%B2%20%D8%AF%D8%AE%D9%88%D8%A7%D8%B2%D9%85%20%DA%A9%DB%95%D9%84%D9%88%D9%BE%DB%95%D9%84%DB%95%DA%A9%DB%8C%20%D8%AF%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8E%20%D9%85%DB%95%20%D8%AF%D8%A7%20%D8%A8%DB%95%D9%84%D8%A7%DA%A4%20%D8%A8%DA%A9%DB%95%D9%85%20(3%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%B1)."
+            target="_blank"
+            rel="noopener"
+          >
+            فرێکرنا کەلوپەلی ب واتسئەپی
+          </a>
+          <button class="install-btn" type="button" id="installBtn">دابەزاندنا بەرنامەی بۆ مۆبایلێ</button>
+        </div>
       </div>
     </section>
 
@@ -819,6 +849,7 @@
     let currentDetailId = null;
     let unsubComments = null;
     let selectedPhotoData = "";
+    let deferredInstallPrompt = null;
 
     const productsGrid = document.getElementById("productsGrid");
     const emptyBox = document.getElementById("emptyBox");
@@ -842,6 +873,7 @@
     const commentForm = document.getElementById("commentForm");
     const dComments = document.getElementById("dComments");
     const dbBadge = document.getElementById("dbBadge");
+    const installBtn = document.getElementById("installBtn");
     const notice = document.getElementById("notice");
 
     function notify(msg) {
@@ -1156,6 +1188,24 @@
         notify("کۆمێنت نەهاتە فرێکرن");
       }
     });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.add("show");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.classList.remove("show");
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
     onSnapshot(
       query(productsCol, orderBy("createdAt", "desc")),
