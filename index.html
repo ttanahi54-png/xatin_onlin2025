@@ -24,6 +24,7 @@
       --primary-dark: #115e59;
       --whatsapp: #16a34a;
       --danger: #dc2626;
+      --sold: #b91c1c;
       --warn-bg: #fffbeb;
       --warn-border: #fcd34d;
       --warn-ink: #92400e;
@@ -193,6 +194,17 @@
 
     .btn-wa:hover {
       filter: brightness(0.95);
+    }
+
+    .btn-sold {
+      background: #fef2f2;
+      color: var(--sold);
+      border: 1px solid #fca5a5;
+      font-weight: 700;
+    }
+
+    .btn-sold:hover {
+      background: #fee2e2;
     }
 
     .btn-del {
@@ -514,6 +526,11 @@
       box-shadow: var(--shadow-md);
     }
 
+    .item-card.sold-card {
+      opacity: 0.9;
+      border-color: rgba(185, 28, 28, 0.28);
+    }
+
     .item-media {
       position: relative;
       height: 225px;
@@ -555,6 +572,19 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
+    .badge-sold {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--sold);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3);
+    }
+
     .item-body {
       padding: 15px;
       display: flex;
@@ -584,6 +614,10 @@
       color: var(--primary);
       margin-top: auto;
       padding-top: 4px;
+    }
+
+    .item-price.sold-price {
+      color: var(--sold);
     }
 
     .item-actions {
@@ -914,6 +948,7 @@
       <img id="dImg" class="sheet-img" src="" alt="" style="display: none;" />
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
         <span class="pill-count" id="dCat"></span>
+        <span class="pill-count" id="dSoldBadge" style="display: none; background: #fef2f2; color: var(--sold); border-color: #fca5a5;">هاتە فرۆتن</span>
         <strong style="font-size: 1.15rem; color: var(--primary);" id="dPrice"></strong>
       </div>
       <p id="dDesc" style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; white-space: pre-line;"></p>
@@ -1123,7 +1158,8 @@
 
     function waLink(p) {
       const num = normalizePhone(p.whatsapp || DEFAULT_WA);
-      const msg = `سلاڤ، ئەز دخوازم ڤی کەلوپەلی ژ بازارێ مە (کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی) داوا بکەم:\n• کەلوپەل: ${p.title}\n• بها: ${p.price}`;
+      const soldNote = p.sold ? " (تێبینی: من دیتیە هاتە فرۆتن)" : "";
+      const msg = `سلاڤ، ئەز دخوازم ڤی کەلوپەلی ژ بازارێ مە (کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی) داوا بکەم${soldNote}:\n• کەلوپەل: ${p.title}\n• بها: ${p.price}`;
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1223,8 +1259,9 @@
       emptyBox.style.display = "none";
 
       list.forEach((p) => {
+        const isSold = Boolean(p.sold);
         const card = document.createElement("article");
-        card.className = "item-card";
+        card.className = `item-card ${isSold ? "sold-card" : ""}`;
 
         const media = p.image
           ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />`
@@ -1234,15 +1271,21 @@
           <div class="item-media" data-open="${p.id}">
             ${media}
             <span class="badge-cat">${esc(p.category || "گشتی")}</span>
+            ${isSold ? `<span class="badge-sold">هاتە فرۆتن</span>` : ""}
           </div>
           <div class="item-body">
             <h3 class="item-title" data-open="${p.id}">${esc(p.title)}</h3>
             <p class="item-desc">${esc(p.description || "بۆ دیتنا هویرکاریان کلیک بکە.")}</p>
-            <div class="item-price">${esc(p.price)}</div>
+            <div class="item-price ${isSold ? "sold-price" : ""}">${esc(p.price)} ${isSold ? "— هاتە فرۆتن" : ""}</div>
             <div class="item-actions">
               <a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">واتسئەپ</a>
               <button class="btn btn-outline" type="button" data-open="${p.id}">هویرکاری</button>
-              ${adminActive ? `<button class="btn btn-del" type="button" data-del="${p.id}">ژێبرن</button>` : ""}
+              ${
+                adminActive
+                  ? `<button class="btn btn-sold" type="button" data-sold="${p.id}">${isSold ? "بەردەستە بکە" : "هاتە فرۆتن"}</button>
+                     <button class="btn btn-del" type="button" data-del="${p.id}">ژێبرن</button>`
+                  : ""
+              }
             </div>
           </div>
         `;
@@ -1250,6 +1293,21 @@
         card.querySelectorAll("[data-open]").forEach((el) => {
           el.addEventListener("click", () => showDetail(p.id));
         });
+
+        const soldBtn = card.querySelector("[data-sold]");
+        if (soldBtn) {
+          soldBtn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            const nextSold = !isSold;
+            try {
+              await updateDoc(doc(db, "products", p.id), { sold: nextSold });
+              notify(nextSold ? `"${p.title}" وەک هاتە فرۆتن هاتە دیارکرن` : `"${p.title}" وەک بەردەستە هاتە گوهۆڕین`);
+            } catch (err) {
+              console.error(err);
+              notify("کێشە د گوهۆڕینا دۆخێ فرۆتنێ دا چێبوو");
+            }
+          });
+        }
 
         const delBtn = card.querySelector("[data-del]");
         if (delBtn) {
@@ -1280,6 +1338,9 @@
       document.getElementById("dPrice").textContent = p.price || "";
       document.getElementById("dDesc").textContent = p.description || "هیچ وەسفەک نینە.";
       document.getElementById("dWa").href = waLink(p);
+
+      const dSoldBadge = document.getElementById("dSoldBadge");
+      dSoldBadge.style.display = p.sold ? "inline-block" : "none";
 
       const dImg = document.getElementById("dImg");
       if (p.image) {
@@ -1408,6 +1469,7 @@
           whatsapp,
           image,
           description,
+          sold: false,
           createdAt: serverTimestamp()
         });
 
