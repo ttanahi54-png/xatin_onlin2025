@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بازارێ مە | کڕین و فرۆتنا کەلوپەلان</title>
+  <title>بازارێ مە | کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
       --muted: #5b667a;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --accent: #d97706;
       --whatsapp: #16a34a;
       --danger: #dc2626;
       --line: rgba(17, 24, 39, 0.09);
@@ -45,12 +44,11 @@
       padding: 0 16px 56px;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -85,7 +83,7 @@
       box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
     }
 
-    .brand-name {كرينو فروتنا تشتئ بكار هاتي و نوي 
+    .brand-name {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--ink);
@@ -184,7 +182,6 @@
       background: #fee2e2;
     }
 
-    /* Banner */
     .banner {
       margin-top: 20px;
       background: linear-gradient(120deg, #0f766e 0%, #134e4a 60%, #1e293b 100%);
@@ -201,12 +198,11 @@
     }
 
     .banner p {
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 0.92rem;
-      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.94rem;
+      max-width: 720px;
     }
 
-    /* Filter Bar */
     .filter-card {
       margin-top: 16px;
       background: var(--surface);
@@ -241,7 +237,6 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
     .cat-pill {
@@ -259,7 +254,6 @@
       color: #fff;
     }
 
-    /* Admin Box */
     .admin-box {
       margin-top: 18px;
       background: var(--surface);
@@ -315,6 +309,11 @@
       outline: none;
     }
 
+    .field input[type="file"] {
+      padding: 8px;
+      background: #fff;
+    }
+
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
@@ -331,7 +330,28 @@
       grid-column: 1 / -1;
     }
 
-    /* Section Header */
+    .preview-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      padding: 10px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    .preview-box.show {
+      display: flex;
+    }
+
+    .preview-box img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #fff;
+    }
+
     .list-head {
       margin: 24px 0 14px;
       display: flex;
@@ -355,7 +375,6 @@
       font-weight: 600;
     }
 
-    /* Grid & Cards */
     .products {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -467,7 +486,6 @@
       color: var(--muted);
     }
 
-    /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -566,7 +584,7 @@
         <div class="logo">ب</div>
         <div>
           <div class="brand-name">بازارێ مە</div>
-          <div class="brand-sub">کەلوپەلێن هەلبژارتی و داواکرنا واتسئەپی</div>
+          <div class="brand-sub">کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی</div>
         </div>
       </div>
 
@@ -582,8 +600,8 @@
 
   <main class="wrap">
     <section class="banner">
-      <h1>بخێرهاتن بۆ بازارێ مە</h1>
-      <p>ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
+      <h1>بازارێ مە</h1>
+      <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
     </section>
 
     <section class="filter-card">
@@ -596,7 +614,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">هەر کەلوپەلەکێ بێخیە خوارێ، ب خۆکاری بۆ هەمی خەلکی دیار دبیت.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">وێنەی ڕاستەوخۆ ژ مۆبایلێ هەلبژێرە و کەلوپەلی بوەشینە.</p>
         </div>
         <button class="btn btn-outline" type="button" id="logoutBtn">دەرکەتن</button>
       </div>
@@ -625,13 +643,17 @@
         </div>
 
         <div class="field">
-          <label for="waInp">ژمارا واتسئەپێ (بێ +)</label>
-          <input type="text" id="waInp" value="9647500000000" placeholder="964750xxxxxxx" />
+          <label for="waInp">ژمارا واتسئەپێ (ب کۆدێ وڵاتی، بێ +)</label>
+          <input type="text" id="waInp" value="9647518171670" placeholder="9647518171670" />
         </div>
 
         <div class="field span-2">
-          <label for="imgInp">لینکێ وێنەی</label>
-          <input type="url" id="imgInp" placeholder="https://..." />
+          <label for="fileInp">هەلبژارتنا وێنەی ژ مۆبایلێ</label>
+          <input type="file" id="fileInp" accept="image/*" />
+          <div class="preview-box" id="previewBox">
+            <img id="previewImg" src="" alt="" />
+            <span style="font-size: 0.84rem; color: var(--muted);" id="previewStatus">وێنە ئامادەیە</span>
+          </div>
         </div>
 
         <div class="field span-2">
@@ -715,7 +737,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_CODE = "1029";
-    const DEFAULT_WA = "07518171670";
+    const DEFAULT_WA = "9647518171670";
 
     const firebaseConfig = {
       apiKey: "AIzaSyByhxfllyVn3S10I7rlSgdcw2VtnG9BX0s",
@@ -747,6 +769,7 @@
     let adminActive = sessionStorage.getItem("bazare_me_admin") === "1";
     let currentDetailId = null;
     let unsubComments = null;
+    let selectedPhotoData = "";
 
     const productsGrid = document.getElementById("productsGrid");
     const emptyBox = document.getElementById("emptyBox");
@@ -760,6 +783,10 @@
     const loginForm = document.getElementById("loginForm");
     const closeLogin = document.getElementById("closeLogin");
     const productForm = document.getElementById("productForm");
+    const fileInp = document.getElementById("fileInp");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const previewStatus = document.getElementById("previewStatus");
     const saveProductBtn = document.getElementById("saveProductBtn");
     const detailOverlay = document.getElementById("detailOverlay");
     const closeDetail = document.getElementById("closeDetail");
@@ -785,10 +812,54 @@
     }
 
     function waLink(p) {
-      const num = (p.whatsapp || DEFAULT_WA).replace(/[^\d]/g, "");
-      const msg = `سلاڤ، ئەز دخوازم ڤی کەلوپەلی ژ بازارێ مە داوا بکەم:\n• کەلوپەل: ${p.title}\n• بها: ${p.price}`;
+      const raw = (p.whatsapp || DEFAULT_WA).replace(/[^\d]/g, "");
+      const num = raw.startsWith("0") ? "964" + raw.slice(1) : raw;
+      const msg = `سلاڤ، ئەز دخوازم ڤی کەلوپەلی ژ بازارێ مە (کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی) داوا بکەم:\n• کەلوپەل: ${p.title}\n• بها: ${p.price}`;
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    fileInp.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) {
+        selectedPhotoData = "";
+        previewBox.classList.remove("show");
+        return;
+      }
+      previewStatus.textContent = "وێنە دهێتە ئامادەکرن...";
+      previewBox.classList.add("show");
+      try {
+        selectedPhotoData = await compressImageFile(file);
+        previewImg.src = selectedPhotoData;
+        previewStatus.textContent = "وێنە ب سەرکەفتی هاتە هەلبژارتن";
+      } catch (err) {
+        console.error(err);
+        selectedPhotoData = "";
+        previewBox.classList.remove("show");
+        notify("کێشەیەک د وێنەی دا چێبوو");
+      }
+    });
 
     function drawCats() {
       catList.innerHTML = "";
@@ -847,7 +918,7 @@
         card.className = "item-card";
 
         const media = p.image
-          ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=no-photo>وێنە نەهاتە بارکرن</div>'" />`
+          ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />`
           : `<div class="no-photo">بێ وێنە</div>`;
 
         card.innerHTML = `
@@ -939,7 +1010,7 @@
         adminBox.classList.toggle("open");
       } else {
         loginOverlay.classList.add("open");
-        document.getElementById("passInp").focus();
+        setTimeout(() => document.getElementById("passInp").focus(), 50);
       }
     });
 
@@ -973,7 +1044,7 @@
       const price = document.getElementById("priceInp").value.trim();
       const category = document.getElementById("catInp").value;
       const whatsapp = document.getElementById("waInp").value.trim() || DEFAULT_WA;
-      const image = document.getElementById("imgInp").value.trim();
+      const image = selectedPhotoData || "";
       const description = document.getElementById("descInp").value.trim();
 
       if (!title || !price) return;
@@ -992,7 +1063,10 @@
           createdAt: serverTimestamp()
         });
         productForm.reset();
-        document.getElementById("waInp").value = whatsapp;
+        document.getElementById("waInp").value = DEFAULT_WA;
+        selectedPhotoData = "";
+        previewBox.classList.remove("show");
+        previewImg.src = "";
         notify("کەلوپەل هاتە زێدەکرن و بۆ هەمیان دیار بوو");
       } catch (err) {
         console.error(err);
