@@ -203,16 +203,40 @@
       max-width: 760px;
     }
 
-    .promo-note {
-      margin-top: 12px;
-      display: inline-block;
+    .promo-box {
+      margin-top: 14px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .promo-text {
+      font-size: 0.92rem;
       font-weight: 600;
       color: #ffffff;
+    }
+
+    .promo-wa-btn {
+      align-self: flex-start;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3);
+    }
+
+    .promo-wa-btn:hover {
+      filter: brightness(0.95);
     }
 
     .filter-card {
@@ -614,8 +638,18 @@
     <section class="banner">
       <h1>بازارێ مە</h1>
       <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
-      <div class="promo-note">
-        هەر تشتێ تە دڤێت بۆ تە فرۆشین و د بەرنامێ مە دا بهێتە خار ب بهایێ 3 هزار دینارا FIB فرێ بکە ل سەر ژمارەیا (075181716170) و تێبینی: تشت بهێتە فرۆتن یان نەهێت هەر 3 هزارا یە
+      <div class="promo-box">
+        <div class="promo-text">
+          هەر تشتێ تە دڤێت بۆ تە بفروشین و د بەرنامێ مە دا بهێتە خار ب ڕێیا واتس ئاپي بومه فرێکە سەر ژمارەیا (07518171670) و بهایێ بەلاف کرنا هەر کەلا پەلەکی دهێتە بەلاف کرن 3 هزار دینارە
+        </div>
+        <a
+          class="promo-wa-btn"
+          href="https://wa.me/9647518171670?text=%D8%B3%D9%84%D8%A7%DA%A4%D8%8C%20%D8%A6%DB%95%D8%B2%20%D8%AF%D8%AE%D9%88%D8%A7%D8%B2%D9%85%20%DA%A9%DB%95%D9%84%D9%88%D9%BE%DB%95%D9%84%DB%95%DA%A9%DB%8C%20%D8%AF%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8E%20%D9%85%DB%95%20%D8%AF%D8%A7%20%D8%A8%DB%95%D9%84%D8%A7%DA%A4%20%D8%A8%DA%A9%DB%95%D9%85%20(3%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AF%DB%8C%D9%86%D8%A7%D8%B1)."
+          target="_blank"
+          rel="noopener"
+        >
+          فرێکرنا کەلوپەلی ب واتسئەپی
+        </a>
       </div>
     </section>
 
@@ -659,7 +693,7 @@
 
         <div class="field">
           <label for="waInp">ژمارا واتسئەپا کەلوپەلی (دشێی بگوهۆڕی)</label>
-          <input type="text" id="waInp" value="075181716170" placeholder="075181716170" />
+          <input type="text" id="waInp" value="07518171670" placeholder="07518171670" />
         </div>
 
         <div class="field span-2">
@@ -752,7 +786,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_CODE = "1029";
-    const DEFAULT_WA = "96475181716170";
+    const DEFAULT_WA = "9647518171670";
 
     const firebaseConfig = {
       apiKey: "AIzaSyByhxfllyVn3S10I7rlSgdcw2VtnG9BX0s",
@@ -1063,7 +1097,7 @@
       const title = document.getElementById("titleInp").value.trim();
       const price = document.getElementById("priceInp").value.trim();
       const category = document.getElementById("catInp").value;
-      const whatsapp = document.getElementById("waInp").value.trim() || "075181716170";
+      const whatsapp = document.getElementById("waInp").value.trim() || "07518171670";
       const image = selectedPhotoData || "";
       const description = document.getElementById("descInp").value.trim();
 
@@ -1083,7 +1117,7 @@
           createdAt: serverTimestamp()
         });
         productForm.reset();
-        document.getElementById("waInp").value = "075181716170";
+        document.getElementById("waInp").value = "07518171670";
         selectedPhotoData = "";
         previewBox.classList.remove("show");
         previewImg.src = "";
