@@ -937,7 +937,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">دشێی چەند وێنە و ڤیدیۆیان هەلبژێری، هەر وێنە یان ڤیدیۆیەکا نەڤێت ب (✕) لابەری، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">وێنەیێن کوالێتیا بلند و ڤیدیۆیێن درێژتر پێکڤە هەلبژێرە، هەر ئێکا نەڤێت ب (✕) لابەرە، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕە.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="admin-views-pill">
@@ -977,18 +977,18 @@
         </div>
 
         <div class="field span-2">
-          <label for="fileInp">هەلبژارتنا وێنەیان ژ مۆبایلێ (دشێی پتر ژ وێنەیەکێ هەلبژێری)</label>
+          <label for="fileInp">هەلبژارتنا وێنەیان ب کوالێتیا بلند (دشێی چەند وێنەیان پێکڤە هەلبژێری)</label>
           <input type="file" id="fileInp" accept="image/*" multiple />
           <div id="previewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
           <div class="preview-list" id="previewList"></div>
         </div>
 
         <div class="field span-2">
-          <label for="videoFileInp">هەلبژارتنا ڤیدیۆیان ژ مۆبایلێ (دشێی پتر ژ ڤیدیۆیەکێ هەلبژێری)</label>
+          <label for="videoFileInp">هەلبژارتنا ڤیدیۆیان ب کوالێتیا باش ژ مۆبایلێ (تا 80 MB بۆ هەر ڤیدیۆیەکێ)</label>
           <input type="file" id="videoFileInp" accept="video/*" multiple />
           <div id="videoPreviewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
           <div class="preview-list" id="videoPreviewList"></div>
-          <label for="videoUrlInp" style="margin-top: 6px;">یان لینکا ڤیدیۆیێ (YouTube / ڤیدیۆ)</label>
+          <label for="videoUrlInp" style="margin-top: 6px;">یان لینکا ڤیدیۆیێ (YouTube / لینکا ڤیدیۆیێ)</label>
           <input type="text" id="videoUrlInp" placeholder="https://..." />
         </div>
 
@@ -1107,9 +1107,18 @@
       limit,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
     const ADMIN_CODE = "1029";
     const DEFAULT_WA = "9647518171670";
+    const MAX_STORAGE_VIDEO_BYTES = 80 * 1024 * 1024;
+    const MAX_FALLBACK_VIDEO_BYTES = 1.2 * 1024 * 1024;
+    const MAX_DOC_BYTES = 850 * 1024;
 
     const firebaseConfig = {
       apiKey: "AIzaSyByhxfllyVn3S10I7rlSgdcw2VtnG9BX0s",
@@ -1123,6 +1132,7 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const storage = getStorage(app);
     const productsCol = collection(db, "products");
     const notificationsCol = collection(db, "notifications");
     const statsDocRef = doc(db, "stats", "visits");
@@ -1146,8 +1156,10 @@
     let currentDetailImages = [];
     let currentImgIndex = 0;
     let unsubComments = null;
-    let selectedPhotoList = [];
-    let selectedVideoList = [];
+    // Each entry: { file: File, previewUrl: string, fallbackDataUrl: string }
+    let selectedPhotoEntries = [];
+    // Each entry: { file: File, previewUrl: string, fallbackDataUrl: string }
+    let selectedVideoEntries = [];
     let deferredInstallPrompt = null;
     let seenNotifIds = new Set(JSON.parse(localStorage.getItem("bazare_me_seen_notifs") || "[]"));
     let firstNotifSnapshot = true;
@@ -1203,7 +1215,7 @@
       notice.textContent = msg;
       notice.classList.add("show");
       clearTimeout(notify._t);
-      notify._t = setTimeout(() => notice.classList.remove("show"), 2800);
+      notify._t = setTimeout(() => notice.classList.remove("show"), 3600);
     }
 
     function esc(s = "") {
@@ -1215,23 +1227,27 @@
         .replace(/'/g, "&#039;");
     }
 
+    function estimatePayloadSize(payloadObj) {
+      return new Blob([JSON.stringify(payloadObj)]).size;
+    }
+
     function renderPhotoPreviews() {
       previewList.innerHTML = "";
-      if (!selectedPhotoList.length) {
+      if (!selectedPhotoEntries.length) {
         previewList.classList.remove("show");
         previewStatus.textContent = "";
         return;
       }
 
       previewList.classList.add("show");
-      previewStatus.textContent = `${selectedPhotoList.length} وێنە هاتنە هەلبژارتن (بۆ لابردنا هەر وێنەیەکێ کلیک ل ✕ بکە)`;
+      previewStatus.textContent = `${selectedPhotoEntries.length} وێنە ب کوالێتیا بلند هاتنە هەلبژارتن (بۆ لابردنا هەر وێنەیەکێ کلیک ل ✕ بکە)`;
 
-      selectedPhotoList.forEach((src, idx) => {
+      selectedPhotoEntries.forEach((entry, idx) => {
         const box = document.createElement("div");
         box.className = "preview-thumb";
 
         const img = document.createElement("img");
-        img.src = src;
+        img.src = entry.previewUrl;
         img.alt = `وێنە ${idx + 1}`;
 
         const delBtn = document.createElement("button");
@@ -1240,7 +1256,7 @@
         delBtn.textContent = "✕";
         delBtn.title = "لابرنا ڤێ وێنەیێ";
         delBtn.addEventListener("click", () => {
-          selectedPhotoList.splice(idx, 1);
+          selectedPhotoEntries.splice(idx, 1);
           renderPhotoPreviews();
         });
 
@@ -1252,21 +1268,21 @@
 
     function renderVideoPreviews() {
       videoPreviewList.innerHTML = "";
-      if (!selectedVideoList.length) {
+      if (!selectedVideoEntries.length) {
         videoPreviewList.classList.remove("show");
         videoPreviewStatus.textContent = "";
         return;
       }
 
       videoPreviewList.classList.add("show");
-      videoPreviewStatus.textContent = `${selectedVideoList.length} ڤیدیۆ هاتنە هەلبژارتن (بۆ لابردنا هەر ڤیدیۆیەکێ کلیک ل ✕ بکە)`;
+      videoPreviewStatus.textContent = `${selectedVideoEntries.length} ڤیدیۆ هاتنە هەلبژارتن (بۆ لابردنا هەر ڤیدیۆیەکێ کلیک ل ✕ بکە)`;
 
-      selectedVideoList.forEach((vidSrc, idx) => {
+      selectedVideoEntries.forEach((entry, idx) => {
         const box = document.createElement("div");
         box.className = "video-preview-item";
 
         const vid = document.createElement("video");
-        vid.src = vidSrc;
+        vid.src = entry.previewUrl;
         vid.muted = true;
         vid.playsInline = true;
 
@@ -1280,7 +1296,7 @@
         delBtn.textContent = "✕";
         delBtn.title = "لابرنا ڤێ ڤیدیۆیێ";
         delBtn.addEventListener("click", () => {
-          selectedVideoList.splice(idx, 1);
+          selectedVideoEntries.splice(idx, 1);
           renderVideoPreviews();
         });
 
@@ -1424,7 +1440,40 @@
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
 
-    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+    function highQualityCompress(file, maxWidth = 1600, quality = 0.92) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) {
+                  reject(new Error("Blob failed"));
+                  return;
+                }
+                const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                resolve({ blob, dataUrl });
+              },
+              "image/jpeg",
+              quality
+            );
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compactFallbackImage(file, maxWidth = 680, quality = 0.65) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -1446,10 +1495,10 @@
       });
     }
 
-    function readVideoFile(file) {
+    function readSmallVideoFallback(file) {
       return new Promise((resolve, reject) => {
-        if (file.size > 4.5 * 1024 * 1024) {
-          reject(new Error("ڤیدیۆ گەلەک مەزنە؛ تکایە ڤیدیۆیەکا کورتتر یان لینکا وێ بکار بینە."));
+        if (file.size > MAX_FALLBACK_VIDEO_BYTES) {
+          reject(new Error("ڤیدیۆ مەزنە؛ Firebase Storage پێویستە یان لینکا ڤیدیۆیێ دانی."));
           return;
         }
         const reader = new FileReader();
@@ -1460,14 +1509,20 @@
     }
 
     fileInp.addEventListener("change", async (e) => {
-      const files = [...(e.target.files || [])].slice(0, 8);
+      const files = [...(e.target.files || [])].slice(0, 10);
       if (!files.length) return;
-      previewStatus.textContent = `${files.length} وێنە دهێنە ئامادەکرن...`;
+      previewStatus.textContent = `${files.length} وێنە ب کوالێتیا بلند دهێنە ئامادەکرن...`;
       previewList.classList.add("show");
       for (const f of files) {
         try {
-          const compressed = await compressImageFile(f);
-          selectedPhotoList.push(compressed);
+          const hq = await highQualityCompress(f);
+          const fb = await compactFallbackImage(f);
+          selectedPhotoEntries.push({
+            file: f,
+            hqBlob: hq.blob,
+            previewUrl: URL.createObjectURL(f),
+            fallbackDataUrl: fb
+          });
         } catch (err) {
           console.error(err);
         }
@@ -1479,19 +1534,51 @@
     videoFileInp.addEventListener("change", async (e) => {
       const files = [...(e.target.files || [])].slice(0, 5);
       if (!files.length) return;
-      videoPreviewStatus.textContent = `${files.length} ڤیدیۆ دهێنە ئامادەکرن...`;
-      videoPreviewList.classList.add("show");
       for (const vf of files) {
-        try {
-          const vidData = await readVideoFile(vf);
-          selectedVideoList.push(vidData);
-        } catch (err) {
-          notify(err.message || "کێشە د هەلبژارتنا ڤیدیۆیێ دا چێبوو");
+        if (vf.size > MAX_STORAGE_VIDEO_BYTES) {
+          notify(`"${vf.name}" ژ 80 MB مەزنترە و ناهێتە هەلبژارتن.`);
+          continue;
         }
+        let fbData = "";
+        try {
+          fbData = await readSmallVideoFallback(vf);
+        } catch (_) {}
+        selectedVideoEntries.push({
+          file: vf,
+          previewUrl: URL.createObjectURL(vf),
+          fallbackDataUrl: fbData
+        });
       }
       videoFileInp.value = "";
       renderVideoPreviews();
     });
+
+    async function uploadMediaToStorage(photoEntries, videoEntries) {
+      const stamp = Date.now();
+      const uploadedImages = [];
+      const uploadedVideos = [];
+
+      for (let i = 0; i < photoEntries.length; i++) {
+        const pEntry = photoEntries[i];
+        const path = `products/${stamp}_img_${i}.jpg`;
+        const sRef = ref(storage, path);
+        await uploadBytes(sRef, pEntry.hqBlob || pEntry.file, { contentType: "image/jpeg" });
+        const url = await getDownloadURL(sRef);
+        uploadedImages.push(url);
+      }
+
+      for (let i = 0; i < videoEntries.length; i++) {
+        const vEntry = videoEntries[i];
+        const ext = (vEntry.file.name.split(".").pop() || "mp4").toLowerCase();
+        const path = `products/${stamp}_vid_${i}.${ext}`;
+        const sRef = ref(storage, path);
+        await uploadBytes(sRef, vEntry.file, { contentType: vEntry.file.type || "video/mp4" });
+        const url = await getDownloadURL(sRef);
+        uploadedVideos.push(url);
+      }
+
+      return { uploadedImages, uploadedVideos };
+    }
 
     function drawCats() {
       catList.innerHTML = "";
@@ -1756,33 +1843,53 @@
       const price = document.getElementById("priceInp").value.trim();
       const category = document.getElementById("catInp").value;
       const whatsapp = document.getElementById("waInp").value.trim() || "07518171670";
-      const images = [...selectedPhotoList];
-      const image = images[0] || "";
-      const videos = [...selectedVideoList];
       const extraUrl = videoUrlInp.value.trim();
-      if (extraUrl && !videos.includes(extraUrl)) videos.push(extraUrl);
-      const video = videos[0] || "";
       const description = document.getElementById("descInp").value.trim();
 
       if (!title || !price) return;
 
       saveProductBtn.disabled = true;
-      saveProductBtn.textContent = "دهێتە وەشاندن...";
+      saveProductBtn.textContent = "فایل و وێنە دهێنە بارکرن...";
+
+      let images = [];
+      let videos = extraUrl ? [extraUrl] : [];
+      let usedFallback = false;
 
       try {
-        const createdDoc = await addDoc(productsCol, {
-          title,
-          price,
-          category,
-          whatsapp,
-          image,
-          images,
-          video,
-          videos,
-          description,
-          sold: false,
-          createdAt: serverTimestamp()
-        });
+        const up = await uploadMediaToStorage(selectedPhotoEntries, selectedVideoEntries);
+        images = up.uploadedImages;
+        videos = [...up.uploadedVideos, ...videos];
+      } catch (storageErr) {
+        console.warn("Storage upload unavailable, trying compact fallback:", storageErr);
+        usedFallback = true;
+        images = selectedPhotoEntries.map((x) => x.fallbackDataUrl).filter(Boolean);
+        const fbVids = selectedVideoEntries.map((x) => x.fallbackDataUrl).filter(Boolean);
+        videos = [...fbVids, ...videos];
+      }
+
+      const payload = {
+        title,
+        price,
+        category,
+        whatsapp,
+        image: images[0] || "",
+        images,
+        video: videos[0] || "",
+        videos,
+        description,
+        sold: false,
+        createdAt: serverTimestamp()
+      };
+
+      if (estimatePayloadSize(payload) > MAX_DOC_BYTES) {
+        saveProductBtn.disabled = false;
+        saveProductBtn.textContent = "وەشاندنا کەلوپەلی";
+        notify("قەبارەیا فایلان زۆرە؛ Firebase Storage د Firebase Console دا چالاک بکە بۆ ڤیدیۆیێن درێژ و وێنەیێن کوالێتیا بلند.");
+        return;
+      }
+
+      try {
+        const createdDoc = await addDoc(productsCol, payload);
 
         await addDoc(notificationsCol, {
           productId: createdDoc.id,
@@ -1793,11 +1900,15 @@
 
         productForm.reset();
         document.getElementById("waInp").value = "07518171670";
-        selectedPhotoList = [];
-        selectedVideoList = [];
+        selectedPhotoEntries = [];
+        selectedVideoEntries = [];
         renderPhotoPreviews();
         renderVideoPreviews();
-        notify("کەلوپەل هاتە خارێ و ئاگەهداری بۆ هەمیان چوو");
+        notify(
+          usedFallback
+            ? "کەلوپەل ب شێوازێ پاشەکەفتی هاتە خارێ (بۆ ڤیدیۆیێن درێژتر Storage د Firebase دا چالاک بکە)"
+            : "کەلوپەل ب کوالێتیا بلند هاتە خارێ و ئاگەهداری بۆ هەمیان چوو"
+        );
       } catch (err) {
         console.error(err);
         notify("کێشە د پاشەکەفتکرنێ دا چێبوو");
