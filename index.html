@@ -194,13 +194,25 @@
     .banner h1 {
       font-size: 1.45rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .banner p {
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.92);
       font-size: 0.94rem;
-      max-width: 720px;
+      max-width: 760px;
+    }
+
+    .promo-note {
+      margin-top: 12px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
     }
 
     .filter-card {
@@ -602,6 +614,9 @@
     <section class="banner">
       <h1>بازارێ مە</h1>
       <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
+      <div class="promo-note">
+        هەر تشتێ تە دڤێت بۆ تە فرۆشین و د بەرنامێ مە دا بهێتە خار ب بهایێ 3 هزار دینارا FIB فرێ بکە ل سەر ژمارەیا (075181716170) و تێبینی: تشت بهێتە فرۆتن یان نەهێت هەر 3 هزارا یە
+      </div>
     </section>
 
     <section class="filter-card">
@@ -614,7 +629,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">وێنەی ڕاستەوخۆ ژ مۆبایلێ هەلبژێرە و کەلوپەلی بوەشینە.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">وێنەی ڕاستەوخۆ ژ مۆبایلێ هەلبژێرە و ئەگەر بڤێت ژمارەکا دی بۆ کەلوپەلی دانێ.</p>
         </div>
         <button class="btn btn-outline" type="button" id="logoutBtn">دەرکەتن</button>
       </div>
@@ -643,8 +658,8 @@
         </div>
 
         <div class="field">
-          <label for="waInp">ژمارا واتسئەپێ (ب کۆدێ وڵاتی، بێ +)</label>
-          <input type="text" id="waInp" value="9647518171670" placeholder="9647518171670" />
+          <label for="waInp">ژمارا واتسئەپا کەلوپەلی (دشێی بگوهۆڕی)</label>
+          <input type="text" id="waInp" value="075181716170" placeholder="075181716170" />
         </div>
 
         <div class="field span-2">
@@ -737,7 +752,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_CODE = "1029";
-    const DEFAULT_WA = "9647518171670";
+    const DEFAULT_WA = "96475181716170";
 
     const firebaseConfig = {
       apiKey: "AIzaSyByhxfllyVn3S10I7rlSgdcw2VtnG9BX0s",
@@ -811,9 +826,14 @@
         .replace(/'/g, "&#039;");
     }
 
+    function normalizePhone(rawPhone) {
+      const digits = String(rawPhone || "").replace(/[^\d]/g, "");
+      if (!digits) return DEFAULT_WA;
+      return digits.startsWith("0") ? "964" + digits.slice(1) : digits;
+    }
+
     function waLink(p) {
-      const raw = (p.whatsapp || DEFAULT_WA).replace(/[^\d]/g, "");
-      const num = raw.startsWith("0") ? "964" + raw.slice(1) : raw;
+      const num = normalizePhone(p.whatsapp || DEFAULT_WA);
       const msg = `سلاڤ، ئەز دخوازم ڤی کەلوپەلی ژ بازارێ مە (کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی) داوا بکەم:\n• کەلوپەل: ${p.title}\n• بها: ${p.price}`;
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
@@ -1043,7 +1063,7 @@
       const title = document.getElementById("titleInp").value.trim();
       const price = document.getElementById("priceInp").value.trim();
       const category = document.getElementById("catInp").value;
-      const whatsapp = document.getElementById("waInp").value.trim() || DEFAULT_WA;
+      const whatsapp = document.getElementById("waInp").value.trim() || "075181716170";
       const image = selectedPhotoData || "";
       const description = document.getElementById("descInp").value.trim();
 
@@ -1063,7 +1083,7 @@
           createdAt: serverTimestamp()
         });
         productForm.reset();
-        document.getElementById("waInp").value = DEFAULT_WA;
+        document.getElementById("waInp").value = "075181716170";
         selectedPhotoData = "";
         previewBox.classList.remove("show");
         previewImg.src = "";
