@@ -24,6 +24,9 @@
       --primary-dark: #115e59;
       --whatsapp: #16a34a;
       --danger: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-ink: #92400e;
       --line: rgba(17, 24, 39, 0.09);
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
@@ -127,6 +130,19 @@
       background: #10b981;
     }
 
+    .admin-views-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
     button, a {
       font-family: inherit;
     }
@@ -147,6 +163,7 @@
       justify-content: center;
       gap: 7px;
       text-decoration: none;
+      position: relative;
     }
 
     .btn-primary {
@@ -188,8 +205,43 @@
       background: #fee2e2;
     }
 
+    .alert-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .new-item-alert {
+      margin-top: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .new-item-alert.show {
+      display: flex;
+    }
+
+    .new-item-alert strong {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
     .banner {
-      margin-top: 20px;
+      margin-top: 16px;
       background: linear-gradient(120deg, #0f766e 0%, #134e4a 60%, #1e293b 100%);
       color: #fff;
       border-radius: 22px;
@@ -622,6 +674,39 @@
       margin-bottom: 2px;
     }
 
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .notif-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .notif-row:hover {
+      background: #e2e8f0;
+    }
+
+    .notif-row strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .notif-row span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .notice {
       position: fixed;
       bottom: 18px;
@@ -657,12 +742,27 @@
           <span class="live-dot"></span>
           <span>پەیوەندی ب داتابەیسێ ڤە</span>
         </span>
+        <button class="btn btn-outline" type="button" id="notifBtn">
+          <span>ئاگەهداری</span>
+          <span class="alert-count" id="alertBadge" style="display: none;">0</span>
+        </button>
         <button class="btn btn-outline" type="button" id="adminBtn">چوونا ئەدمینی</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <div class="new-item-alert" id="newItemBanner">
+      <div>
+        <strong>ئاگەهداری کەلوپەلێ نوو:</strong>
+        <span id="newItemText">کەلوپەلەکێ نوو هاتە خارێ!</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary" type="button" id="openNewItemBtn">بینینا کەلوپەلی</button>
+        <button class="btn btn-outline" type="button" id="dismissBannerBtn">داخستن</button>
+      </div>
+    </div>
+
     <section class="banner">
       <h1>بازارێ مە</h1>
       <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
@@ -696,7 +796,13 @@
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
           <p style="font-size: 0.82rem; color: var(--muted);">وێنەی ڕاستەوخۆ ژ مۆبایلێ هەلبژێرە و ئەگەر بڤێت ژمارەکا دی بۆ کەلوپەلی دانێ.</p>
         </div>
-        <button class="btn btn-outline" type="button" id="logoutBtn">دەرکەتن</button>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="admin-views-pill">
+            <span>بینەر (تەنێ بۆ ئەدمینی):</span>
+            <strong id="viewsCount">0</strong>
+          </span>
+          <button class="btn btn-outline" type="button" id="logoutBtn">دەرکەتن</button>
+        </div>
       </div>
 
       <form id="productForm" class="form-grid">
@@ -756,6 +862,24 @@
     <div class="empty" id="emptyBox" style="display: none;">هیچ کەلوپەلەک نەهاتە دیتن.</div>
   </main>
 
+  <!-- Notifications Center Modal -->
+  <div class="overlay" id="notifOverlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>پەڕێ ئاگەهداریان</h3>
+        <button class="btn btn-outline" type="button" id="closeNotif">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        هەر دەمێ کەلوپەلەکێ نوو بهێتە خار، ل ڤێرێ ئاگەهداری بۆ خەلکی دهێت؛ کلیک ل سەر هەر ئاگەهداریەکێ بکە داکو کەلوپەلی ببینی.
+      </p>
+      <div style="margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline" type="button" id="enablePushBtn">چالاککرنا ئاگەهداریا مۆبایلێ</button>
+        <button class="btn btn-outline" type="button" id="markReadBtn">هەمی وەک خوێندراوی دابنێ</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+  </div>
+
   <!-- Login Modal -->
   <div class="overlay" id="loginOverlay">
     <div class="sheet">
@@ -810,9 +934,13 @@
       addDoc,
       deleteDoc,
       doc,
+      setDoc,
+      updateDoc,
+      increment,
       onSnapshot,
       query,
       orderBy,
+      limit,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -832,6 +960,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const productsCol = collection(db, "products");
+    const notificationsCol = collection(db, "notifications");
+    const statsDocRef = doc(db, "stats", "visits");
 
     const cats = [
       "هەمی",
@@ -844,6 +974,7 @@
     ];
 
     let items = [];
+    let notifications = [];
     let currentCat = "هەمی";
     let searchTerm = "";
     let adminActive = sessionStorage.getItem("bazare_me_admin") === "1";
@@ -851,6 +982,9 @@
     let unsubComments = null;
     let selectedPhotoData = "";
     let deferredInstallPrompt = null;
+    let seenNotifIds = new Set(JSON.parse(localStorage.getItem("bazare_me_seen_notifs") || "[]"));
+    let firstNotifSnapshot = true;
+    let latestAlertProductId = null;
 
     const productsGrid = document.getElementById("productsGrid");
     const emptyBox = document.getElementById("emptyBox");
@@ -874,8 +1008,20 @@
     const commentForm = document.getElementById("commentForm");
     const dComments = document.getElementById("dComments");
     const dbBadge = document.getElementById("dbBadge");
+    const viewsCount = document.getElementById("viewsCount");
     const installBtn = document.getElementById("installBtn");
     const notice = document.getElementById("notice");
+    const notifBtn = document.getElementById("notifBtn");
+    const alertBadge = document.getElementById("alertBadge");
+    const notifOverlay = document.getElementById("notifOverlay");
+    const closeNotif = document.getElementById("closeNotif");
+    const notifList = document.getElementById("notifList");
+    const markReadBtn = document.getElementById("markReadBtn");
+    const enablePushBtn = document.getElementById("enablePushBtn");
+    const newItemBanner = document.getElementById("newItemBanner");
+    const newItemText = document.getElementById("newItemText");
+    const openNewItemBtn = document.getElementById("openNewItemBtn");
+    const dismissBannerBtn = document.getElementById("dismissBannerBtn");
 
     function notify(msg) {
       notice.textContent = msg;
@@ -891,6 +1037,75 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.32);
+      } catch (_) {}
+    }
+
+    function sendBrowserAlert(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, { body });
+        } catch (_) {}
+      }
+    }
+
+    function saveSeenNotifs() {
+      localStorage.setItem("bazare_me_seen_notifs", JSON.stringify([...seenNotifIds].slice(-80)));
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter((n) => !seenNotifIds.has(n.id));
+      if (unread.length > 0) {
+        alertBadge.textContent = unread.length;
+        alertBadge.style.display = "inline-block";
+      } else {
+        alertBadge.style.display = "none";
+      }
+
+      notifList.innerHTML = "";
+      if (!notifications.length) {
+        notifList.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;padding:12px;">هێشتا هیچ ئاگەهداریەک نینە.</div>`;
+        return;
+      }
+
+      notifications.forEach((n) => {
+        const isUnread = !seenNotifIds.has(n.id);
+        const row = document.createElement("div");
+        row.className = "notif-row";
+        row.innerHTML = `
+          <div>
+            <strong>${isUnread ? "• " : ""}${esc(n.title || "کەلوپەلێ نوو")}</strong>
+            <span>${esc(n.message || "")}</span>
+          </div>
+          <span class="pill-count">${isUnread ? "نوو" : "خوێندراو"}</span>
+        `;
+        row.addEventListener("click", () => {
+          seenNotifIds.add(n.id);
+          saveSeenNotifs();
+          renderNotifications();
+          notifOverlay.classList.remove("open");
+          if (n.productId && items.some((x) => x.id === n.productId)) {
+            showDetail(n.productId);
+          }
+        });
+        notifList.appendChild(row);
+      });
     }
 
     function normalizePhone(rawPhone) {
@@ -1087,6 +1302,45 @@
       detailOverlay.classList.add("open");
     }
 
+    notifBtn.addEventListener("click", () => {
+      notifOverlay.classList.add("open");
+      renderNotifications();
+    });
+
+    closeNotif.addEventListener("click", () => notifOverlay.classList.remove("open"));
+
+    markReadBtn.addEventListener("click", () => {
+      notifications.forEach((n) => seenNotifIds.add(n.id));
+      saveSeenNotifs();
+      renderNotifications();
+      newItemBanner.classList.remove("show");
+      notify("هەمی ئاگەهداری وەک خوێندراو هاتنە هژمارتن");
+    });
+
+    enablePushBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        notify("ڤی وێبگەڕی پشتگیری ئاگەهداریا مۆبایلێ ناکەت");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        notify("ئاگەهداریا مۆبایلێ چالاک بوو");
+      } else {
+        notify("ڕێ ب ئاگەهداریێ نەهاتە دان");
+      }
+    });
+
+    openNewItemBtn.addEventListener("click", () => {
+      newItemBanner.classList.remove("show");
+      if (latestAlertProductId && items.some((x) => x.id === latestAlertProductId)) {
+        showDetail(latestAlertProductId);
+      }
+    });
+
+    dismissBannerBtn.addEventListener("click", () => {
+      newItemBanner.classList.remove("show");
+    });
+
     searchBox.addEventListener("input", (e) => {
       searchTerm = e.target.value;
       drawItems();
@@ -1140,7 +1394,7 @@
       saveProductBtn.textContent = "دهێتە وەشاندن...";
 
       try {
-        await addDoc(productsCol, {
+        const createdDoc = await addDoc(productsCol, {
           title,
           price,
           category,
@@ -1149,12 +1403,20 @@
           description,
           createdAt: serverTimestamp()
         });
+
+        await addDoc(notificationsCol, {
+          productId: createdDoc.id,
+          title: `کەلوپەلێ نوو: ${title}`,
+          message: `بها: ${price} — پشک: ${category}`,
+          createdAt: serverTimestamp()
+        });
+
         productForm.reset();
         document.getElementById("waInp").value = "07518171670";
         selectedPhotoData = "";
         previewBox.classList.remove("show");
         previewImg.src = "";
-        notify("کەلوپەل هاتە زێدەکرن و بۆ هەمیان دیار بوو");
+        notify("کەلوپەل هاتە خارێ و ئاگەهداری بۆ هەمیان چوو");
       } catch (err) {
         console.error(err);
         notify("کێشە د پاشەکەفتکرنێ دا چێبوو");
@@ -1208,6 +1470,45 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    async function trackVisit() {
+      if (sessionStorage.getItem("bazare_me_counted")) return;
+      sessionStorage.setItem("bazare_me_counted", "1");
+      try {
+        await updateDoc(statsDocRef, { count: increment(1) });
+      } catch (_) {
+        try {
+          await setDoc(statsDocRef, { count: 1 }, { merge: true });
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    onSnapshot(statsDocRef, (snap) => {
+      const c = snap.exists() && typeof snap.data().count === "number" ? snap.data().count : 0;
+      viewsCount.textContent = c.toLocaleString();
+    });
+
+    onSnapshot(
+      query(notificationsCol, orderBy("createdAt", "desc"), limit(25)),
+      (snap) => {
+        notifications = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!firstNotifSnapshot && notifications.length > 0) {
+          const newest = notifications[0];
+          if (!seenNotifIds.has(newest.id)) {
+            latestAlertProductId = newest.productId || null;
+            newItemText.textContent = `${newest.title || "کەلوپەلێ نوو"} — ${newest.message || ""}`;
+            newItemBanner.classList.add("show");
+            playChime();
+            sendBrowserAlert("بازارێ مە", `${newest.title || "کەلوپەلێ نوو"} هاتە خارێ!`);
+          }
+        }
+        firstNotifSnapshot = false;
+        renderNotifications();
+      },
+      (err) => console.error(err)
+    );
+
     onSnapshot(
       query(productsCol, orderBy("createdAt", "desc")),
       (snap) => {
@@ -1221,6 +1522,7 @@
       }
     );
 
+    trackVisit();
     drawCats();
     applyAdminState();
   </script>
