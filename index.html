@@ -458,27 +458,28 @@
       grid-column: 1 / -1;
     }
 
-    .preview-box {
+    .preview-list {
       display: none;
-      align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
       background: var(--surface-soft);
       padding: 10px;
       border-radius: 12px;
       margin-top: 6px;
     }
 
-    .preview-box.show {
+    .preview-list.show {
       display: flex;
     }
 
-    .preview-box img {
-      width: 78px;
-      height: 78px;
+    .preview-list img {
+      width: 72px;
+      height: 72px;
       object-fit: contain;
       border-radius: 10px;
       background: #fff;
-      padding: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
     }
 
     .list-head {
@@ -585,6 +586,18 @@
       box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3);
     }
 
+    .badge-media-meta {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.8);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
     .item-body {
       padding: 15px;
       display: flex;
@@ -660,7 +673,7 @@
 
     .sheet {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -682,14 +695,51 @@
       font-weight: 700;
     }
 
+    .gallery-stage {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
     .sheet-img {
       width: 100%;
       max-height: 340px;
       object-fit: contain;
-      border-radius: 14px;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
-      background: #f8fafc;
-      padding: 6px;
+    }
+
+    .gallery-counter {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .video-box {
+      margin-bottom: 14px;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .video-box video,
+    .video-box iframe {
+      width: 100%;
+      height: 240px;
+      display: block;
+      border: none;
     }
 
     .comments {
@@ -835,7 +885,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">وێنەی ڕاستەوخۆ ژ مۆبایلێ هەلبژێرە و ئەگەر بڤێت ژمارەکا دی بۆ کەلوپەلی دانێ.</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">دشێی ژ وێنەیەکێ پتر هەلبژێری، ڤیدیۆیێ زێدە بکەی، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕی.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="admin-views-pill">
@@ -875,12 +925,17 @@
         </div>
 
         <div class="field span-2">
-          <label for="fileInp">هەلبژارتنا وێنەی ژ مۆبایلێ</label>
-          <input type="file" id="fileInp" accept="image/*" />
-          <div class="preview-box" id="previewBox">
-            <img id="previewImg" src="" alt="" />
-            <span style="font-size: 0.84rem; color: var(--muted);" id="previewStatus">وێنە ئامادەیە</span>
-          </div>
+          <label for="fileInp">هەلبژارتنا وێنەیان ژ مۆبایلێ (دشێی پتر ژ وێنەیەکێ هەلبژێری)</label>
+          <input type="file" id="fileInp" accept="image/*" multiple />
+          <div id="previewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
+          <div class="preview-list" id="previewList"></div>
+        </div>
+
+        <div class="field span-2">
+          <label for="videoFileInp">هەلبژارتنا ڤیدیۆیێ ژ مۆبایلێ (ڤیدیۆیا کورت و سووک)</label>
+          <input type="file" id="videoFileInp" accept="video/*" />
+          <label for="videoUrlInp" style="margin-top: 4px;">یان لینکا ڤیدیۆیێ (YouTube / ڤیدیۆ)</label>
+          <input type="text" id="videoUrlInp" placeholder="https://..." />
         </div>
 
         <div class="field span-2">
@@ -945,7 +1000,20 @@
         <h3 id="dTitle"></h3>
         <button class="btn btn-outline" type="button" id="closeDetail">✕</button>
       </div>
-      <img id="dImg" class="sheet-img" src="" alt="" style="display: none;" />
+
+      <div id="galleryWrap" style="display: none;">
+        <div class="gallery-stage">
+          <img id="dImg" class="sheet-img" src="" alt="" />
+        </div>
+        <div class="gallery-controls">
+          <button class="btn btn-outline" type="button" id="prevImgBtn">→ پێشتر</button>
+          <span class="gallery-counter" id="imgCounter">1 / 1</span>
+          <button class="btn btn-outline" type="button" id="nextImgBtn">دواتر ←</button>
+        </div>
+      </div>
+
+      <div id="videoWrap" class="video-box" style="display: none;"></div>
+
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
         <span class="pill-count" id="dCat"></span>
         <span class="pill-count" id="dSoldBadge" style="display: none; background: #fef2f2; color: var(--sold); border-color: #fca5a5;">هاتە فرۆتن</span>
@@ -1021,8 +1089,11 @@
     let searchTerm = "";
     let adminActive = sessionStorage.getItem("bazare_me_admin") === "1";
     let currentDetailId = null;
+    let currentDetailImages = [];
+    let currentImgIndex = 0;
     let unsubComments = null;
-    let selectedPhotoData = "";
+    let selectedPhotoList = [];
+    let selectedVideoData = "";
     let deferredInstallPrompt = null;
     let seenNotifIds = new Set(JSON.parse(localStorage.getItem("bazare_me_seen_notifs") || "[]"));
     let firstNotifSnapshot = true;
@@ -1041,12 +1112,19 @@
     const closeLogin = document.getElementById("closeLogin");
     const productForm = document.getElementById("productForm");
     const fileInp = document.getElementById("fileInp");
-    const previewBox = document.getElementById("previewBox");
-    const previewImg = document.getElementById("previewImg");
+    const videoFileInp = document.getElementById("videoFileInp");
+    const videoUrlInp = document.getElementById("videoUrlInp");
+    const previewList = document.getElementById("previewList");
     const previewStatus = document.getElementById("previewStatus");
     const saveProductBtn = document.getElementById("saveProductBtn");
     const detailOverlay = document.getElementById("detailOverlay");
     const closeDetail = document.getElementById("closeDetail");
+    const galleryWrap = document.getElementById("galleryWrap");
+    const dImg = document.getElementById("dImg");
+    const imgCounter = document.getElementById("imgCounter");
+    const prevImgBtn = document.getElementById("prevImgBtn");
+    const nextImgBtn = document.getElementById("nextImgBtn");
+    const videoWrap = document.getElementById("videoWrap");
     const commentForm = document.getElementById("commentForm");
     const dComments = document.getElementById("dComments");
     const dbBadge = document.getElementById("dbBadge");
@@ -1079,6 +1157,40 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images;
+      if (p.image) return [p.image];
+      return [];
+    }
+
+    function updateGalleryView() {
+      if (!currentDetailImages.length) {
+        galleryWrap.style.display = "none";
+        return;
+      }
+      galleryWrap.style.display = "block";
+      dImg.src = currentDetailImages[currentImgIndex];
+      imgCounter.textContent = `${currentImgIndex + 1} / ${currentDetailImages.length}`;
+      const showNav = currentDetailImages.length > 1;
+      prevImgBtn.style.visibility = showNav ? "visible" : "hidden";
+      nextImgBtn.style.visibility = showNav ? "visible" : "hidden";
+    }
+
+    function renderVideoBox(rawVideo) {
+      videoWrap.innerHTML = "";
+      if (!rawVideo) {
+        videoWrap.style.display = "none";
+        return;
+      }
+      videoWrap.style.display = "block";
+      const ytMatch = rawVideo.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        videoWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+        return;
+      }
+      videoWrap.innerHTML = `<video src="${esc(rawVideo)}" controls playsinline preload="metadata"></video>`;
     }
 
     function playChime() {
@@ -1163,7 +1275,7 @@
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
 
-    function compressImageFile(file, maxWidth = 1000, quality = 0.82) {
+    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -1185,24 +1297,57 @@
       });
     }
 
+    function readVideoFile(file) {
+      return new Promise((resolve, reject) => {
+        if (file.size > 4.5 * 1024 * 1024) {
+          reject(new Error("ڤیدیۆ گەلەک مەزنە؛ تکایە ڤیدیۆیەکا کورتتر یان لینکا وێ بکار بینە."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
     fileInp.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) {
-        selectedPhotoData = "";
-        previewBox.classList.remove("show");
+      const files = [...(e.target.files || [])].slice(0, 8);
+      selectedPhotoList = [];
+      previewList.innerHTML = "";
+      if (!files.length) {
+        previewList.classList.remove("show");
+        previewStatus.textContent = "";
         return;
       }
-      previewStatus.textContent = "وێنە دهێتە ئامادەکرن...";
-      previewBox.classList.add("show");
+      previewStatus.textContent = `${files.length} وێنە دهێنە ئامادەکرن...`;
+      previewList.classList.add("show");
+      for (const f of files) {
+        try {
+          const compressed = await compressImageFile(f);
+          selectedPhotoList.push(compressed);
+          const thumb = document.createElement("img");
+          thumb.src = compressed;
+          previewList.appendChild(thumb);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      previewStatus.textContent = `${selectedPhotoList.length} وێنە ب سەرکەفتی ئامادە بوون`;
+    });
+
+    videoFileInp.addEventListener("change", async (e) => {
+      const vf = e.target.files?.[0];
+      if (!vf) {
+        selectedVideoData = "";
+        return;
+      }
       try {
-        selectedPhotoData = await compressImageFile(file);
-        previewImg.src = selectedPhotoData;
-        previewStatus.textContent = "وێنە ب سەرکەفتی هاتە هەلبژارتن";
+        selectedVideoData = await readVideoFile(vf);
+        notify("ڤیدیۆ ب سەرکەفتی هاتە هەلبژارتن");
       } catch (err) {
-        console.error(err);
-        selectedPhotoData = "";
-        previewBox.classList.remove("show");
-        notify("کێشەیەک د وێنەی دا چێبوو");
+        selectedVideoData = "";
+        videoFileInp.value = "";
+        notify(err.message || "کێشە د هەلبژارتنا ڤیدیۆیێ دا چێبوو");
       }
     });
 
@@ -1260,18 +1405,25 @@
 
       list.forEach((p) => {
         const isSold = Boolean(p.sold);
+        const imgs = getProductImages(p);
+        const hasVideo = Boolean(p.video);
         const card = document.createElement("article");
         card.className = `item-card ${isSold ? "sold-card" : ""}`;
 
-        const media = p.image
-          ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />`
+        const media = imgs.length
+          ? `<img src="${esc(imgs[0])}" alt="${esc(p.title)}" loading="lazy" />`
           : `<div class="no-photo">بێ وێنە</div>`;
+
+        const metaParts = [];
+        if (imgs.length > 0) metaParts.push(`${imgs.length} وێنە`);
+        if (hasVideo) metaParts.push("ڤیدیۆ");
 
         card.innerHTML = `
           <div class="item-media" data-open="${p.id}">
             ${media}
             <span class="badge-cat">${esc(p.category || "گشتی")}</span>
             ${isSold ? `<span class="badge-sold">هاتە فرۆتن</span>` : ""}
+            ${metaParts.length ? `<span class="badge-media-meta">${metaParts.join(" • ")}</span>` : ""}
           </div>
           <div class="item-body">
             <h3 class="item-title" data-open="${p.id}">${esc(p.title)}</h3>
@@ -1342,13 +1494,10 @@
       const dSoldBadge = document.getElementById("dSoldBadge");
       dSoldBadge.style.display = p.sold ? "inline-block" : "none";
 
-      const dImg = document.getElementById("dImg");
-      if (p.image) {
-        dImg.src = p.image;
-        dImg.style.display = "block";
-      } else {
-        dImg.style.display = "none";
-      }
+      currentDetailImages = getProductImages(p);
+      currentImgIndex = 0;
+      updateGalleryView();
+      renderVideoBox(p.video || "");
 
       if (unsubComments) unsubComments();
       const cRef = collection(db, "products", id, "comments");
@@ -1369,6 +1518,18 @@
 
       detailOverlay.classList.add("open");
     }
+
+    prevImgBtn.addEventListener("click", () => {
+      if (!currentDetailImages.length) return;
+      currentImgIndex = (currentImgIndex - 1 + currentDetailImages.length) % currentDetailImages.length;
+      updateGalleryView();
+    });
+
+    nextImgBtn.addEventListener("click", () => {
+      if (!currentDetailImages.length) return;
+      currentImgIndex = (currentImgIndex + 1) % currentDetailImages.length;
+      updateGalleryView();
+    });
 
     notifBtn.addEventListener("click", () => {
       notifOverlay.classList.add("open");
@@ -1453,7 +1614,9 @@
       const price = document.getElementById("priceInp").value.trim();
       const category = document.getElementById("catInp").value;
       const whatsapp = document.getElementById("waInp").value.trim() || "07518171670";
-      const image = selectedPhotoData || "";
+      const images = [...selectedPhotoList];
+      const image = images[0] || "";
+      const video = selectedVideoData || videoUrlInp.value.trim();
       const description = document.getElementById("descInp").value.trim();
 
       if (!title || !price) return;
@@ -1468,6 +1631,8 @@
           category,
           whatsapp,
           image,
+          images,
+          video,
           description,
           sold: false,
           createdAt: serverTimestamp()
@@ -1482,9 +1647,11 @@
 
         productForm.reset();
         document.getElementById("waInp").value = "07518171670";
-        selectedPhotoData = "";
-        previewBox.classList.remove("show");
-        previewImg.src = "";
+        selectedPhotoList = [];
+        selectedVideoData = "";
+        previewList.classList.remove("show");
+        previewList.innerHTML = "";
+        previewStatus.textContent = "";
         notify("کەلوپەل هاتە خارێ و ئاگەهداری بۆ هەمیان چوو");
       } catch (err) {
         console.error(err);
@@ -1497,6 +1664,7 @@
 
     closeDetail.addEventListener("click", () => {
       detailOverlay.classList.remove("open");
+      videoWrap.innerHTML = "";
       if (unsubComments) unsubComments();
     });
 
