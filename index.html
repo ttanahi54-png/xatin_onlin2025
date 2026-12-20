@@ -273,8 +273,48 @@
       max-width: 760px;
     }
 
-    .promo-box {
+    .bio-strip {
       margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bio-text {
+      font-size: 0.9rem;
+      color: #ffffff;
+      font-weight: 500;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .bio-link-btn {
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .bio-link-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .promo-box {
+      margin-top: 12px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 16px;
@@ -403,6 +443,58 @@
       gap: 10px;
       margin-bottom: 14px;
       flex-wrap: wrap;
+    }
+
+    .admin-section-title {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inbox-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inbox-sender {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .inbox-contact {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .inbox-body {
+      font-size: 0.88rem;
+      color: var(--ink);
+      white-space: pre-line;
     }
 
     .form-grid {
@@ -885,6 +977,7 @@
           <span class="live-dot"></span>
           <span>پەیوەندی ب داتابەیسێ ڤە</span>
         </span>
+        <button class="btn btn-outline" type="button" id="msgAdminBtn">نامە بۆ ئەدمینی</button>
         <button class="btn btn-outline" type="button" id="notifBtn">
           <span>ئاگەهداری</span>
           <span class="alert-count" id="alertBadge" style="display: none;">0</span>
@@ -909,6 +1002,24 @@
     <section class="banner">
       <h1>بازارێ مە</h1>
       <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
+
+      <!-- Admin Bio Strip -->
+      <div class="bio-strip" id="bioStrip">
+        <div class="bio-text" id="bioTextDisplay">
+          بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا ل خوارێ بچۆ ناڤ پەڕێ مە.
+        </div>
+        <a
+          class="bio-link-btn"
+          id="bioLinkBtn"
+          href="https://www.snapchat.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span id="bioBtnLabel">پەڕێ سناپی</span>
+          <span>←</span>
+        </a>
+      </div>
+
       <div class="promo-box">
         <div class="promo-text">
           هەر تشتێ تە دڤێت بۆ تە بفروشین و د بەرنامێ مە دا بهێتە خار ب ڕێیا واتس ئاپي بومه فرێکە سەر ژمارەیا (07518171670) و بهایێ بەلاف کرنا هەر کەلا پەلەکی دهێتە بەلاف کرن 3 هزار دینارە
@@ -1001,6 +1112,39 @@
           <button class="btn btn-primary" type="submit" id="saveProductBtn">وەشاندنا کەلوپەلی</button>
         </div>
       </form>
+
+      <!-- Admin Bio Settings -->
+      <div class="admin-section-title">ڕێکخستنا بایۆ و لینکێ سناپی / تیکتۆکی</div>
+      <form id="bioForm" class="form-grid">
+        <div class="field">
+          <label for="bioPlatformInp">جۆرێ پەڕی (سناپ یان تیکتۆک)</label>
+          <select id="bioPlatformInp">
+            <option value="snapchat">سناپچات (Snapchat)</option>
+            <option value="tiktok">تیکتۆک (TikTok)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bioBtnTextInp">ناڤێ دوگمەیا دیار بۆ خەلکی</label>
+          <input type="text" id="bioBtnTextInp" placeholder="بۆ نموونە: پەڕێ سناپی یان پەڕێ تیکتۆکی" />
+        </div>
+        <div class="field span-2">
+          <label for="bioUrlInp">لینکێ سناپی یان تیکتۆکی (تەنێ د دوگمەیێ دا کار دکەت و لینکێ خۆ د شاشەیێ دا نیشا نادەت)</label>
+          <input type="url" id="bioUrlInp" placeholder="https://www.snapchat.com/add/... یان https://www.tiktok.com/@..." />
+        </div>
+        <div class="field span-2">
+          <label for="bioDescInp">نڤیسینا بایۆیێ</label>
+          <textarea id="bioDescInp" placeholder="پەیام یان پێناسەیا کورت بۆ سەرەدانکەران..."></textarea>
+        </div>
+        <div class="field span-2">
+          <button class="btn btn-primary" type="submit" id="saveBioBtn">پاشەکەفتکرنا بایۆیێ</button>
+        </div>
+      </form>
+
+      <!-- Admin Messages Inbox -->
+      <div class="admin-section-title">نامەیێن خەلکی بۆ ئەدمینی (<span id="inboxCount">0</span>)</div>
+      <div class="inbox-list" id="inboxList">
+        <div style="color: var(--muted); font-size: 0.85rem;">هێشتا نامەیەک نەهاتیە.</div>
+      </div>
     </section>
 
     <div class="list-head">
@@ -1011,6 +1155,34 @@
     <div class="products" id="productsGrid"></div>
     <div class="empty" id="emptyBox" style="display: none;">هیچ کەلوپەلەک نەهاتە دیتن.</div>
   </main>
+
+  <!-- Send Message to Admin Modal -->
+  <div class="overlay" id="msgAdminOverlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>فرێکرنا نامەیێ بۆ ئەدمینی</h3>
+        <button class="btn btn-outline" type="button" id="closeMsgAdmin">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        ناما خۆ یان پسیارا خۆ بۆ ئەدمینێ بازارێ مە بنڤیسە داکو بهێتە خواندن و بەرسڤ بهێتە دان.
+      </p>
+      <form id="msgAdminForm" style="display: flex; flex-direction: column; gap: 11px;">
+        <div class="field">
+          <label for="mSenderName">ناڤێ تە *</label>
+          <input type="text" id="mSenderName" required placeholder="ناڤێ خۆ بنڤیسە" />
+        </div>
+        <div class="field">
+          <label for="mSenderPhone">ژمارا مۆبایلێ / واتسئەپی (ئارەزوومەندانە)</label>
+          <input type="text" id="mSenderPhone" placeholder="0750..." />
+        </div>
+        <div class="field">
+          <label for="mText">نامەیا تە *</label>
+          <textarea id="mText" required placeholder="نامەیا خۆ ل ڤێرێ بنڤیسە..."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" id="sendMsgBtn">فرێکرنا نامەیێ</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Notifications Center Modal -->
   <div class="overlay" id="notifOverlay">
@@ -1135,6 +1307,8 @@
     const storage = getStorage(app);
     const productsCol = collection(db, "products");
     const notificationsCol = collection(db, "notifications");
+    const messagesCol = collection(db, "admin_messages");
+    const bioDocRef = doc(db, "settings", "admin_bio");
     const statsDocRef = doc(db, "stats", "visits");
 
     const cats = [
@@ -1149,6 +1323,7 @@
 
     let items = [];
     let notifications = [];
+    let adminMessages = [];
     let currentCat = "هەمی";
     let searchTerm = "";
     let adminActive = sessionStorage.getItem("bazare_me_admin") === "1";
@@ -1156,9 +1331,7 @@
     let currentDetailImages = [];
     let currentImgIndex = 0;
     let unsubComments = null;
-    // Each entry: { file: File, previewUrl: string, fallbackDataUrl: string }
     let selectedPhotoEntries = [];
-    // Each entry: { file: File, previewUrl: string, fallbackDataUrl: string }
     let selectedVideoEntries = [];
     let deferredInstallPrompt = null;
     let seenNotifIds = new Set(JSON.parse(localStorage.getItem("bazare_me_seen_notifs") || "[]"));
@@ -1211,6 +1384,22 @@
     const openNewItemBtn = document.getElementById("openNewItemBtn");
     const dismissBannerBtn = document.getElementById("dismissBannerBtn");
 
+    // Bio & Messages elements
+    const bioTextDisplay = document.getElementById("bioTextDisplay");
+    const bioLinkBtn = document.getElementById("bioLinkBtn");
+    const bioBtnLabel = document.getElementById("bioBtnLabel");
+    const bioForm = document.getElementById("bioForm");
+    const bioPlatformInp = document.getElementById("bioPlatformInp");
+    const bioBtnTextInp = document.getElementById("bioBtnTextInp");
+    const bioUrlInp = document.getElementById("bioUrlInp");
+    const bioDescInp = document.getElementById("bioDescInp");
+    const msgAdminBtn = document.getElementById("msgAdminBtn");
+    const msgAdminOverlay = document.getElementById("msgAdminOverlay");
+    const closeMsgAdmin = document.getElementById("closeMsgAdmin");
+    const msgAdminForm = document.getElementById("msgAdminForm");
+    const inboxList = document.getElementById("inboxList");
+    const inboxCount = document.getElementById("inboxCount");
+
     function notify(msg) {
       notice.textContent = msg;
       notice.classList.add("show");
@@ -1225,6 +1414,70 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function isSafeHttpUrl(raw) {
+      try {
+        const u = new URL(String(raw || "").trim());
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function applyBioToUI(bioData = {}) {
+      const platform = bioData.platform === "tiktok" ? "tiktok" : "snapchat";
+      const defaultLabel = platform === "tiktok" ? "پەڕێ تیکتۆکی" : "پەڕێ سناپی";
+      const defaultUrl = platform === "tiktok" ? "https://www.tiktok.com" : "https://www.snapchat.com";
+      const desc = (bioData.description || "").trim() || "بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا ل خوارێ بچۆ ناڤ پەڕێ مە.";
+      const label = (bioData.buttonText || "").trim() || defaultLabel;
+      const targetUrl = isSafeHttpUrl(bioData.url) ? bioData.url.trim() : defaultUrl;
+
+      bioTextDisplay.textContent = desc;
+      bioBtnLabel.textContent = label;
+      bioLinkBtn.href = targetUrl;
+
+      bioPlatformInp.value = platform;
+      bioBtnTextInp.value = bioData.buttonText || "";
+      bioUrlInp.value = bioData.url || "";
+      bioDescInp.value = bioData.description || "";
+    }
+
+    function renderInbox() {
+      inboxCount.textContent = adminMessages.length;
+      inboxList.innerHTML = "";
+      if (!adminMessages.length) {
+        inboxList.innerHTML = `<div style="color: var(--muted); font-size: 0.85rem;">هێشتا نامەیەک نەهاتیە.</div>`;
+        return;
+      }
+
+      adminMessages.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "inbox-card";
+        card.innerHTML = `
+          <div class="inbox-head">
+            <span class="inbox-sender">${esc(m.senderName || "سەرەدانکەر")}</span>
+            <span class="inbox-contact">${m.senderPhone ? esc(m.senderPhone) : ""}</span>
+          </div>
+          <div class="inbox-body">${esc(m.message || "")}</div>
+          <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+            <button class="btn btn-del" type="button" data-del-msg="${m.id}" style="padding:5px 10px;font-size:0.78rem;">ژێبرنا نامەیێ</button>
+          </div>
+        `;
+        const delBtn = card.querySelector("[data-del-msg]");
+        if (delBtn) {
+          delBtn.addEventListener("click", async () => {
+            try {
+              await deleteDoc(doc(db, "admin_messages", m.id));
+              notify("نامە هاتە ژێبرن");
+            } catch (err) {
+              console.error(err);
+              notify("کێشە د ژێبرنا نامەیێ دا چێبوو");
+            }
+          });
+        }
+        inboxList.appendChild(card);
+      });
     }
 
     function estimatePayloadSize(payloadObj) {
@@ -1760,6 +2013,83 @@
       updateGalleryView();
     });
 
+    msgAdminBtn.addEventListener("click", () => {
+      msgAdminOverlay.classList.add("open");
+      setTimeout(() => document.getElementById("mSenderName").focus(), 50);
+    });
+
+    closeMsgAdmin.addEventListener("click", () => msgAdminOverlay.classList.remove("open"));
+
+    msgAdminForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const senderName = document.getElementById("mSenderName").value.trim();
+      const senderPhone = document.getElementById("mSenderPhone").value.trim();
+      const message = document.getElementById("mText").value.trim();
+      if (!senderName || !message) return;
+
+      const sendBtn = document.getElementById("sendMsgBtn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "دهێتە فرێکرن...";
+
+      try {
+        await addDoc(messagesCol, {
+          senderName,
+          senderPhone,
+          message,
+          createdAt: serverTimestamp()
+        });
+        msgAdminForm.reset();
+        msgAdminOverlay.classList.remove("open");
+        notify("نامەیا تە ب سەرکەفتی بۆ ئەدمینی هاتە فرێکرن");
+      } catch (err) {
+        console.error(err);
+        notify("کێشە د فرێکرنا نامەیێ دا چێبوو");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "فرێکرنا نامەیێ";
+      }
+    });
+
+    bioForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminActive) return;
+
+      const platform = bioPlatformInp.value;
+      const buttonText = bioBtnTextInp.value.trim();
+      const url = bioUrlInp.value.trim();
+      const description = bioDescInp.value.trim();
+
+      if (url && !isSafeHttpUrl(url)) {
+        notify("لینکێ سناپی یان تیکتۆکی دڤێت ب https:// دەست پێ بکەت");
+        return;
+      }
+
+      const saveBioBtn = document.getElementById("saveBioBtn");
+      saveBioBtn.disabled = true;
+      saveBioBtn.textContent = "دهێتە پاشەکەفتکرن...";
+
+      try {
+        await setDoc(
+          bioDocRef,
+          {
+            platform,
+            buttonText,
+            url,
+            description,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        notify("بایۆ و دوگمەیا لینکێ ب سەرکەفتی هاتنە پاشەکەفتکرن");
+      } catch (err) {
+        console.error(err);
+        notify("کێشە د پاشەکەفتکرنا بایۆیێ دا چێبوو");
+      } finally {
+        saveBioBtn.disabled = false;
+        saveBioBtn.textContent = "پاشەکەفتکرنا بایۆیێ";
+      }
+    });
+
     notifBtn.addEventListener("click", () => {
       notifOverlay.classList.add("open");
       renderNotifications();
@@ -1976,6 +2306,23 @@
         }
       }
     }
+
+    onSnapshot(bioDocRef, (snap) => {
+      if (snap.exists()) {
+        applyBioToUI(snap.data());
+      } else {
+        applyBioToUI({});
+      }
+    });
+
+    onSnapshot(
+      query(messagesCol, orderBy("createdAt", "desc"), limit(50)),
+      (snap) => {
+        adminMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderInbox();
+      },
+      (err) => console.error(err)
+    );
 
     onSnapshot(statsDocRef, (snap) => {
       const c = snap.exists() && typeof snap.data().count === "number" ? snap.data().count : 0;
