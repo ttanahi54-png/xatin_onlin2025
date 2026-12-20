@@ -15,23 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f7;
-      --ink: #111827;
-      --muted: #5b667a;
+      --surface-soft: #eef2f6;
+      --ink: #0f172a;
+      --muted: #526075;
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --accent: #0284c7;
       --whatsapp: #16a34a;
       --danger: #dc2626;
       --sold: #b91c1c;
       --warn-bg: #fffbeb;
       --warn-border: #fcd34d;
       --warn-ink: #92400e;
-      --line: rgba(17, 24, 39, 0.09);
-      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
-      --radius: 18px;
+      --line: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
 
     * {
@@ -45,20 +46,21 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.55;
+      font-size: 14px;
     }
 
     .wrap {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0 16px 56px;
+      padding: 0 14px 48px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -66,67 +68,68 @@
     .topbar-inner {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
     }
 
     .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #0284c7);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
     }
 
     .brand-name {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--ink);
+      line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: #ecfdf5;
       color: #047857;
       border: 1px solid #a7f3d0;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
     }
 
     .live-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #10b981;
     }
@@ -135,12 +138,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
@@ -151,18 +154,18 @@
     button {
       cursor: pointer;
       border: none;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
     .btn {
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 5px;
       text-decoration: none;
       position: relative;
     }
@@ -220,119 +223,130 @@
     .alert-count {
       background: var(--danger);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
-      min-width: 18px;
+      min-width: 16px;
       text-align: center;
     }
 
     .new-item-alert {
-      margin-top: 14px;
+      margin-top: 10px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-ink);
-      border-radius: 16px;
-      padding: 12px 16px;
+      border-radius: 14px;
+      padding: 9px 13px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
+      font-size: 0.8rem;
     }
 
     .new-item-alert.show {
       display: flex;
     }
 
-    .new-item-alert strong {
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .banner {
-      margin-top: 16px;
-      background: linear-gradient(120deg, #0f766e 0%, #134e4a 60%, #1e293b 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .banner h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .banner p {
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 0.94rem;
-      max-width: 760px;
-    }
-
-    .bio-strip {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 16px;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .bio-text {
-      font-size: 0.9rem;
-      color: #ffffff;
-      font-weight: 500;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .bio-link-btn {
-      background: #ffffff;
-      color: var(--ink);
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-    }
-
-    .bio-link-btn:hover {
-      background: #f1f5f9;
-      transform: translateY(-1px);
-    }
-
-    .promo-box {
+    .hero-card {
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 16px;
-      padding: 14px;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #0f172a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .bio-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 13px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bio-text {
+      font-size: 0.78rem;
+      color: #fff;
+      font-weight: 500;
+      flex: 1;
+      min-width: 180px;
+      line-height: 1.45;
+    }
+
+    .bio-link-btn {
+      background: #ffffff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+    }
+
+    .bio-link-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .promo-strip {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .promo-text {
-      font-size: 0.92rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #ffffff;
+      flex: 1;
+      min-width: 210px;
+      line-height: 1.45;
     }
 
     .promo-actions {
       display: flex;
-      gap: 10px;
+      gap: 7px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -340,15 +354,16 @@
     .promo-wa-btn {
       background: var(--whatsapp);
       color: #fff;
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3);
+      gap: 5px;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.28);
+      white-space: nowrap;
     }
 
     .promo-wa-btn:hover {
@@ -358,13 +373,14 @@
     .install-btn {
       background: #ffffff;
       color: var(--primary-dark);
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.74rem;
       font-weight: 700;
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .install-btn.show {
@@ -372,26 +388,26 @@
     }
 
     .filter-card {
-      margin-top: 16px;
+      margin-top: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 15px;
+      padding: 10px 12px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .search-input {
       width: 100%;
-      padding: 11px 15px;
-      border-radius: 12px;
+      padding: 8px 13px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
@@ -402,19 +418,19 @@
 
     .cat-scroll {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
     .cat-pill {
       white-space: nowrap;
-      padding: 7px 14px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .cat-pill.active {
@@ -423,11 +439,11 @@
     }
 
     .admin-box {
-      margin-top: 18px;
+      margin-top: 12px;
       background: var(--surface);
-      border: 2px solid rgba(15, 118, 110, 0.25);
-      border-radius: 20px;
-      padding: 20px;
+      border: 2px solid rgba(15, 118, 110, 0.24);
+      border-radius: 16px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       display: none;
     }
@@ -441,16 +457,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
+    .admin-top h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
     .admin-section-title {
-      margin-top: 22px;
-      margin-bottom: 12px;
-      padding-top: 16px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -458,17 +479,17 @@
     .inbox-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .inbox-card {
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .inbox-head {
@@ -480,38 +501,38 @@
     }
 
     .inbox-sender {
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--ink);
     }
 
     .inbox-contact {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--primary);
       font-weight: 700;
     }
 
     .inbox-body {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: var(--ink);
       white-space: pre-line;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -519,18 +540,18 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 11px;
+      padding: 8px 11px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       outline: none;
     }
 
     .field input[type="file"] {
-      padding: 8px;
+      padding: 6px;
       background: #fff;
     }
 
@@ -542,7 +563,7 @@
     }
 
     .field textarea {
-      min-height: 78px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -552,12 +573,12 @@
 
     .preview-list {
       display: none;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: var(--surface-soft);
-      padding: 10px;
-      border-radius: 12px;
-      margin-top: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      margin-top: 4px;
     }
 
     .preview-list.show {
@@ -566,9 +587,9 @@
 
     .preview-thumb {
       position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 10px;
+      width: 70px;
+      height: 70px;
+      border-radius: 9px;
       background: #fff;
       padding: 3px;
       border: 1px solid var(--line);
@@ -578,7 +599,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 7px;
       display: block;
     }
 
@@ -586,24 +607,24 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 9px;
+      padding: 5px 8px;
     }
 
     .video-preview-item video {
-      width: 96px;
-      height: 64px;
+      width: 84px;
+      height: 56px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 7px;
       background: #0f172a;
       display: block;
     }
 
     .video-preview-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -612,12 +633,12 @@
       position: absolute;
       top: -6px;
       left: -6px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
       background: var(--danger);
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       display: grid;
       place-items: center;
@@ -625,32 +646,32 @@
     }
 
     .list-head {
-      margin: 24px 0 14px;
+      margin: 14px 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .list-head h2 {
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 800;
     }
 
     .pill-count {
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
     }
 
     .item-card {
@@ -661,11 +682,11 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .item-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
 
@@ -676,14 +697,14 @@
 
     .item-media {
       position: relative;
-      height: 225px;
+      height: 215px;
       background: #f8fafc;
       cursor: pointer;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 6px;
     }
 
     .item-media img {
@@ -699,63 +720,63 @@
       display: grid;
       place-items: center;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
     }
 
     .badge-cat {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .badge-sold {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       background: var(--sold);
       color: #fff;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3);
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.28);
     }
 
     .badge-media-meta {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(17, 24, 39, 0.8);
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.82);
       color: #fff;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
     }
 
     .item-body {
-      padding: 15px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex: 1;
     }
 
     .item-title {
-      font-size: 1.04rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .item-desc {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -764,11 +785,11 @@
     }
 
     .item-price {
-      font-size: 1.12rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--primary);
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .item-price.sold-price {
@@ -777,24 +798,25 @@
 
     .item-actions {
       display: flex;
-      gap: 7px;
-      margin-top: 6px;
+      gap: 6px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
 
     .item-actions .btn {
       flex: 1;
-      padding: 8px 10px;
-      font-size: 0.83rem;
+      padding: 7px 8px;
+      font-size: 0.78rem;
     }
 
     .empty {
       background: var(--surface);
       border: 1px dashed var(--line);
-      border-radius: 18px;
-      padding: 44px 18px;
+      border-radius: 16px;
+      padding: 36px 16px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.86rem;
     }
 
     .overlay {
@@ -819,8 +841,8 @@
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 18px;
       box-shadow: var(--shadow-md);
     }
 
@@ -829,26 +851,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .sheet-head h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
     }
 
     .gallery-stage {
       background: #f8fafc;
-      border-radius: 14px;
-      padding: 8px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 8px;
     }
 
     .sheet-img {
       width: 100%;
-      max-height: 340px;
+      max-height: 330px;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 10px;
       display: block;
     }
 
@@ -857,54 +879,54 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .gallery-counter {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
       background: var(--surface-soft);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .video-box {
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-box video,
-    .video-box iframe {
-      width: 100%;
-      height: 240px;
-      display: block;
-      border: none;
-      border-radius: 14px;
-      background: #0f172a;
-    }
-
-    .comments {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
+    .video-box video,
+    .video-box iframe {
+      width: 100%;
+      height: 230px;
+      display: block;
+      border: none;
+      border-radius: 12px;
+      background: #0f172a;
+    }
+
+    .comments {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .comment {
       background: var(--surface-soft);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
     }
 
     .comment strong {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--primary);
       margin-bottom: 2px;
     }
@@ -912,18 +934,18 @@
     .notif-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .notif-row {
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 11px 13px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
     }
 
@@ -933,25 +955,25 @@
 
     .notif-row strong {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: var(--ink);
     }
 
     .notif-row span {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .notice {
       position: fixed;
-      bottom: 18px;
-      left: 18px;
+      bottom: 16px;
+      left: 16px;
       z-index: 100;
       background: var(--ink);
       color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
       box-shadow: var(--shadow-md);
       display: none;
     }
@@ -993,20 +1015,17 @@
         <strong>ئاگەهداری کەلوپەلێ نوو:</strong>
         <span id="newItemText">کەلوپەلەکێ نوو هاتە خارێ!</span>
       </div>
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; gap: 6px;">
         <button class="btn btn-primary" type="button" id="openNewItemBtn">بینینا کەلوپەلی</button>
         <button class="btn btn-outline" type="button" id="dismissBannerBtn">داخستن</button>
       </div>
     </div>
 
-    <section class="banner">
-      <h1>بازارێ مە</h1>
-      <p>کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ، پشکا دڤێت هەلبژێرە، و ب ئاسانی ب ڕێکا واتسئەپی داوا بکە.</p>
-
-      <!-- Admin Bio Strip -->
-      <div class="bio-strip" id="bioStrip">
-        <div class="bio-text" id="bioTextDisplay">
-          بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا ل خوارێ بچۆ ناڤ پەڕێ مە.
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1>بازارێ مە</h1>
+          <div class="hero-sub">کڕین و فرۆتنا هەمی تشتێ بکار هاتی و نوی — ل کەلوپەلان بگەڕێ و ب واتسئەپی داوا بکە.</div>
         </div>
         <a
           class="bio-link-btn"
@@ -1020,7 +1039,13 @@
         </a>
       </div>
 
-      <div class="promo-box">
+      <div class="bio-box" id="bioStrip">
+        <div class="bio-text" id="bioTextDisplay">
+          بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا پەڕی بچۆ ناڤ پەڕێ مە.
+        </div>
+      </div>
+
+      <div class="promo-strip">
         <div class="promo-text">
           هەر تشتێ تە دڤێت بۆ تە بفروشین و د بەرنامێ مە دا بهێتە خار ب ڕێیا واتس ئاپي بومه فرێکە سەر ژمارەیا (07518171670) و بهایێ بەلاف کرنا هەر کەلا پەلەکی دهێتە بەلاف کرن 3 هزار دینارە
         </div>
@@ -1033,7 +1058,7 @@
           >
             فرێکرنا کەلوپەلی ب واتسئەپی
           </a>
-          <button class="install-btn" type="button" id="installBtn">دابەزاندنا بەرنامەی بۆ مۆبایلێ</button>
+          <button class="install-btn" type="button" id="installBtn">دابەزاندنا بەرنامەی</button>
         </div>
       </div>
     </section>
@@ -1048,7 +1073,7 @@
       <div class="admin-top">
         <div>
           <h3>زێدەکرنا کەلوپەلێ نوو</h3>
-          <p style="font-size: 0.82rem; color: var(--muted);">وێنەیێن کوالێتیا بلند و ڤیدیۆیێن درێژتر پێکڤە هەلبژێرە، هەر ئێکا نەڤێت ب (✕) لابەرە، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕە.</p>
+          <p style="font-size: 0.76rem; color: var(--muted);">وێنەیێن کوالێتیا بلند و ڤیدیۆیێن درێژتر پێکڤە هەلبژێرە، هەر ئێکا نەڤێت ب (✕) لابەرە، و ژمارا واتسئەپا کەلوپەلی بگوهۆڕە.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="admin-views-pill">
@@ -1090,16 +1115,16 @@
         <div class="field span-2">
           <label for="fileInp">هەلبژارتنا وێنەیان ب کوالێتیا بلند (دشێی چەند وێنەیان پێکڤە هەلبژێری)</label>
           <input type="file" id="fileInp" accept="image/*" multiple />
-          <div id="previewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
+          <div id="previewStatus" style="font-size: 0.76rem; color: var(--muted);"></div>
           <div class="preview-list" id="previewList"></div>
         </div>
 
         <div class="field span-2">
           <label for="videoFileInp">هەلبژارتنا ڤیدیۆیان ب کوالێتیا باش ژ مۆبایلێ (تا 80 MB بۆ هەر ڤیدیۆیەکێ)</label>
           <input type="file" id="videoFileInp" accept="video/*" multiple />
-          <div id="videoPreviewStatus" style="font-size: 0.82rem; color: var(--muted);"></div>
+          <div id="videoPreviewStatus" style="font-size: 0.76rem; color: var(--muted);"></div>
           <div class="preview-list" id="videoPreviewList"></div>
-          <label for="videoUrlInp" style="margin-top: 6px;">یان لینکا ڤیدیۆیێ (YouTube / لینکا ڤیدیۆیێ)</label>
+          <label for="videoUrlInp" style="margin-top: 4px;">یان لینکا ڤیدیۆیێ (YouTube / لینکا ڤیدیۆیێ)</label>
           <input type="text" id="videoUrlInp" placeholder="https://..." />
         </div>
 
@@ -1143,7 +1168,7 @@
       <!-- Admin Messages Inbox -->
       <div class="admin-section-title">نامەیێن خەلکی بۆ ئەدمینی (<span id="inboxCount">0</span>)</div>
       <div class="inbox-list" id="inboxList">
-        <div style="color: var(--muted); font-size: 0.85rem;">هێشتا نامەیەک نەهاتیە.</div>
+        <div style="color: var(--muted); font-size: 0.8rem;">هێشتا نامەیەک نەهاتیە.</div>
       </div>
     </section>
 
@@ -1163,10 +1188,10 @@
         <h3>فرێکرنا نامەیێ بۆ ئەدمینی</h3>
         <button class="btn btn-outline" type="button" id="closeMsgAdmin">✕</button>
       </div>
-      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;">
         ناما خۆ یان پسیارا خۆ بۆ ئەدمینێ بازارێ مە بنڤیسە داکو بهێتە خواندن و بەرسڤ بهێتە دان.
       </p>
-      <form id="msgAdminForm" style="display: flex; flex-direction: column; gap: 11px;">
+      <form id="msgAdminForm" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="field">
           <label for="mSenderName">ناڤێ تە *</label>
           <input type="text" id="mSenderName" required placeholder="ناڤێ خۆ بنڤیسە" />
@@ -1191,10 +1216,10 @@
         <h3>پەڕێ ئاگەهداریان</h3>
         <button class="btn btn-outline" type="button" id="closeNotif">✕</button>
       </div>
-      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;">
         هەر دەمێ کەلوپەلەکێ نوو بهێتە خار، ل ڤێرێ ئاگەهداری بۆ خەلکی دهێت؛ کلیک ل سەر هەر ئاگەهداریەکێ بکە داکو کەلوپەلی ببینی.
       </p>
-      <div style="margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+      <div style="margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
         <button class="btn btn-outline" type="button" id="enablePushBtn">چالاککرنا ئاگەهداریا مۆبایلێ</button>
         <button class="btn btn-outline" type="button" id="markReadBtn">هەمی وەک خوێندراوی دابنێ</button>
       </div>
@@ -1209,7 +1234,7 @@
         <h3>چوونا ئەدمینی</h3>
         <button class="btn btn-outline" type="button" id="closeLogin">✕</button>
       </div>
-      <form id="loginForm" style="display: flex; flex-direction: column; gap: 12px;">
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="field">
           <label for="passInp">کۆدێ نهێنی</label>
           <input type="password" id="passInp" required placeholder="کۆدێ ئەدمینی بنڤیسە" />
@@ -1240,20 +1265,20 @@
 
       <div id="videoWrap" class="video-box" style="display: none;"></div>
 
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
         <span class="pill-count" id="dCat"></span>
         <span class="pill-count" id="dSoldBadge" style="display: none; background: #fef2f2; color: var(--sold); border-color: #fca5a5;">هاتە فرۆتن</span>
-        <strong style="font-size: 1.15rem; color: var(--primary);" id="dPrice"></strong>
+        <strong style="font-size: 1.08rem; color: var(--primary);" id="dPrice"></strong>
       </div>
-      <p id="dDesc" style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; white-space: pre-line;"></p>
+      <p id="dDesc" style="color: var(--muted); font-size: 0.86rem; margin-bottom: 12px; white-space: pre-line;"></p>
       <a id="dWa" class="btn btn-wa" style="width: 100%;" target="_blank" rel="noopener">داواکرن ب ڕێکا واتسئەپی</a>
 
       <div class="comments">
-        <strong style="font-size: 0.9rem; color: var(--ink);">کۆمێنت و پسیار</strong>
-        <div id="dComments" style="display: flex; flex-direction: column; gap: 7px;"></div>
-        <form id="commentForm" style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
-          <input type="text" id="cName" placeholder="ناڤێ تە" required style="padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); font-family: inherit;" />
-          <input type="text" id="cText" placeholder="پسیار یان کۆمێنتەکێ بنڤیسە..." required style="padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); font-family: inherit;" />
+        <strong style="font-size: 0.86rem; color: var(--ink);">کۆمێنت و پسیار</strong>
+        <div id="dComments" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        <form id="commentForm" style="display: flex; flex-direction: column; gap: 7px; margin-top: 4px;">
+          <input type="text" id="cName" placeholder="ناڤێ تە" required style="padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); font-family: inherit; font-size: 0.82rem;" />
+          <input type="text" id="cText" placeholder="پسیار یان کۆمێنتەکێ بنڤیسە..." required style="padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); font-family: inherit; font-size: 0.82rem;" />
           <button class="btn btn-outline" type="submit">فرێکرنا کۆمێنتێ</button>
         </form>
       </div>
@@ -1384,7 +1409,6 @@
     const openNewItemBtn = document.getElementById("openNewItemBtn");
     const dismissBannerBtn = document.getElementById("dismissBannerBtn");
 
-    // Bio & Messages elements
     const bioTextDisplay = document.getElementById("bioTextDisplay");
     const bioLinkBtn = document.getElementById("bioLinkBtn");
     const bioBtnLabel = document.getElementById("bioBtnLabel");
@@ -1429,7 +1453,7 @@
       const platform = bioData.platform === "tiktok" ? "tiktok" : "snapchat";
       const defaultLabel = platform === "tiktok" ? "پەڕێ تیکتۆکی" : "پەڕێ سناپی";
       const defaultUrl = platform === "tiktok" ? "https://www.tiktok.com" : "https://www.snapchat.com";
-      const desc = (bioData.description || "").trim() || "بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا ل خوارێ بچۆ ناڤ پەڕێ مە.";
+      const desc = (bioData.description || "").trim() || "بۆ بینینا بەردەوامیا کار و بەلاڤکرنا مە، ب دوگمەیا پەڕی بچۆ ناڤ پەڕێ مە.";
       const label = (bioData.buttonText || "").trim() || defaultLabel;
       const targetUrl = isSafeHttpUrl(bioData.url) ? bioData.url.trim() : defaultUrl;
 
@@ -1447,7 +1471,7 @@
       inboxCount.textContent = adminMessages.length;
       inboxList.innerHTML = "";
       if (!adminMessages.length) {
-        inboxList.innerHTML = `<div style="color: var(--muted); font-size: 0.85rem;">هێشتا نامەیەک نەهاتیە.</div>`;
+        inboxList.innerHTML = `<div style="color: var(--muted); font-size: 0.8rem;">هێشتا نامەیەک نەهاتیە.</div>`;
         return;
       }
 
@@ -1461,7 +1485,7 @@
           </div>
           <div class="inbox-body">${esc(m.message || "")}</div>
           <div style="display:flex;justify-content:flex-end;margin-top:4px;">
-            <button class="btn btn-del" type="button" data-del-msg="${m.id}" style="padding:5px 10px;font-size:0.78rem;">ژێبرنا نامەیێ</button>
+            <button class="btn btn-del" type="button" data-del-msg="${m.id}" style="padding:5px 10px;font-size:0.74rem;">ژێبرنا نامەیێ</button>
           </div>
         `;
         const delBtn = card.querySelector("[data-del-msg]");
@@ -1652,7 +1676,7 @@
 
       notifList.innerHTML = "";
       if (!notifications.length) {
-        notifList.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;padding:12px;">هێشتا هیچ ئاگەهداریەک نینە.</div>`;
+        notifList.innerHTML = `<div style="color:var(--muted);font-size:0.82rem;padding:10px;">هێشتا هیچ ئاگەهداریەک نینە.</div>`;
         return;
       }
 
@@ -1986,7 +2010,7 @@
       unsubComments = onSnapshot(query(cRef, orderBy("createdAt", "asc")), (snap) => {
         dComments.innerHTML = "";
         if (snap.empty) {
-          dComments.innerHTML = `<span style="color:var(--muted);font-size:0.84rem;">هێشتا کۆمێنتەک نینە.</span>`;
+          dComments.innerHTML = `<span style="color:var(--muted);font-size:0.8rem;">هێشتا کۆمێنتەک نینە.</span>`;
           return;
         }
         snap.forEach((docSnap) => {
